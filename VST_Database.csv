@@ -1,0 +1,16 @@
+PG Sampler,Instrument ,Sampler,This loads various samples such piano organs and strings
+PG FMSynth,Instrument ,Synth,A basic synth with two OSCs and an ADSR and LFO
+PG Matrix,Instrument,Synth,A basic synth with two OSCs and an ADSR and LFO
+SFX Granular ,Instrument,Synth,Granular Synth
+PG Synth,Instrument,Synth,A basic synth with two OSCs with an ADSR LFO and Arpeggiator
+Pattern Player,Instrument,Synth,Plays patterns from a single key
+PG Conv Reverb Delay,FX plugin,Reverb,Convolution reverb using IRs and stereo delay
+PG Cab Reverb,FX plugin,Distortion ,NAM Amp with IR cabs and Reverb
+PG OD,FX plugin,Distortion ,BOSS Overdrive using NAM
+PG DS,FX plugin,Distortion ,MXR Distortion using NAM
+PG FZ,FX plugin,Distortion ,BOSS Fuzz using NAM
+PG SOD,FX plugin,Distortion ,Super OD using SNEX
+PG BC,FX plugin,Distortion ,Bit Crusher using SN Effects
+PG Multi Distortion,FX plugin,Distortion ,Multi OD using SNEX
+PG Param EQ,FX plugin,EQ,Parametric EQ
+PG EQ,FX plugin,EQ,4 Band EQ

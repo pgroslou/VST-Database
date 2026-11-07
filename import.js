@@ -1,12 +1,15 @@
 const sqlite3 = require('sqlite3').verbose();
 const fs = require('fs');
 const path = require('path');
-const express = require('express');
-// const db = require('./database');
 
-const app = express();
-const PORT = 3000;
+const args = process.argv;
 
+if(args.length < 3) {
+    console.log('Usage: node import.js <filename.csv>');
+    return;
+}
+
+const filename = args[2];
 
 const db = new sqlite3.Database('./products.db', (err) => {
     if (err) {
@@ -21,7 +24,11 @@ const db = new sqlite3.Database('./products.db', (err) => {
                 name TEXT NOT NULL,
                 type TEXT NOT NULL,
                 category TEXT NOT NULL,
-                description TEXT
+                description TEXT,
+                standalone TEXT,
+                vstversion TEXT,
+                folder TEXT,
+                plugincode TEXT
             )
         `, (tableErr) => {
             if (tableErr) {
@@ -30,7 +37,7 @@ const db = new sqlite3.Database('./products.db', (err) => {
         });
 
         // Read CSV and parse it
-        const csv = fs.readFileSync('VST_Database.csv', 'utf8').split('\n').slice(1); // Skip header
+        const csv = fs.readFileSync(filename, 'utf8').split('\n').slice(1); // Skip header
         console.log(csv);
 
         for (const line of csv) {
@@ -38,7 +45,7 @@ const db = new sqlite3.Database('./products.db', (err) => {
                 continue;
             const [name, type, category, description] = line.split(',');
             
-            db.prepare('INSERT INTO vstplugins (name, type, category, description) VALUES (?, ?, ?, ?)').run(name, type, category, description);          
+            db.prepare('INSERT INTO vstplugins (name, type, category, description, standalone, vstversion, folder, plugincode) VALUES (?, ?, ?, ?)').run(name, type, category, description);          
             
         }
 

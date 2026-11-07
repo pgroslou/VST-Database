@@ -17,7 +17,9 @@ const db = new sqlite3.Database('./products.db', (err) => {
                 category TEXT NOT NULL,
                 description TEXT,
                 standalone TEXT,
-                vstversion TEXT
+                vstversion TEXT,
+                folder TEXT,
+                plugincode TEXT
             )
         `, (tableErr) => {
             if (tableErr) {

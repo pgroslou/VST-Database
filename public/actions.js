@@ -74,9 +74,7 @@ async function loadProducts(orderBy, filterfield, layout, sortDir) {
     
     n = result.data.length;        
         
-    result.data.forEach(vstplugins => {                
-       
-        
+    result.data.forEach(vstplugins => {          
 
         const src = `./plugins/${vstplugins.name}.vst3`;
         const saSrc = `./plugins/${vstplugins.name}.exe`;
@@ -288,7 +286,7 @@ function switchForms(editformOn, newVST) {
 
     if(editformOn) {
         EditForm.classList.replace("formDiv_off", "formDiv");
-        ROForm.classList.replace("RO-Form", "RO-Form_off");
+        ROForm.classList.replace("RO-Form", "RO-Form_off");        
     } else {
         EditForm.classList.replace("formDiv", "formDiv_off");
         ROForm.classList.replace("RO-Form_off", "RO-Form");

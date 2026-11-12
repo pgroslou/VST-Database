@@ -2,10 +2,8 @@ body {
     background-color: darkgrey;
     color: whitesmoke;
     font-family: sans-serif; 
-    max-width: 90%; 
-    margin-top: 0;
-    margin-left: 30px;    
-    /* padding: 0 20px;  */
+    margin: 0px 10px 10px 10px;
+    padding: 10px; 
 }
 
 #helpIcon {
@@ -62,7 +60,7 @@ form {
 }
 
 .formDiv_off {
-    gap: 5px; 
+    /* gap: 5px;  */
     display: none;
 }
 
@@ -108,12 +106,11 @@ form {
     span {
         font-size: 1.4rem;
     }
-
 }
 
-.container div {
+/* .container div {
     max-width: fit-content;     
-}
+} */
 
 .formdesign {
     display: grid;    
@@ -135,14 +132,6 @@ form {
     color: #222;
 }
 
-/* #vstfile, #pngfile {
-    padding: 8px; 
-    width: 10px;
-    font-weight: lighter;
-} */
-
-
-
 input, select { 
     padding: 8px; 
     font-size: 1rem; 
@@ -163,6 +152,11 @@ textarea {
     font-size: 1rem; 
     font-family: sans-serif; 
     border-radius: 6px;
+}
+
+legend{
+    font-weight: bold;
+    color:#222;
 }
 
 .action-btn {    
@@ -329,9 +323,9 @@ table {
     white-space: nowrap;
 }
 
-.tHeader_hidden {
+/* .tHeader_hidden {
     display:none;
-}
+} */
 
 td, th { 
     /* border: 0.5px solid #443838; */
@@ -343,6 +337,10 @@ td, th {
 .tblTitle {    
     font-size: 1.2rem;
     font-weight: bold;    
+}
+
+.tblTitle:hover {
+    cursor: pointer;
 }
 
 @media (max-width: 1000px) {
@@ -372,18 +370,10 @@ td, th {
     }
 }
 
-.tblTitle:hover {
-    cursor: pointer;
-}
-
 th.sortable:hover {
     cursor: pointer;
     background: #bc2434;  
 }
-
-/* td:hover {
-    background: hsl(0 0% 0% / 0.2);
-} */
 
 tr:nth-of-type(even) {
     background: hsl(0 0% 0% / 0.5);

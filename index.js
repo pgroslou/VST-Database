@@ -15,17 +15,17 @@ app.use(express.static('public')); // Serves your HTML UI
 
 // GET: Retrieve all products
 app.get('/api/vstplugins', (req, res) => { 
-    const orderBy =  req.query.orderBy;
+    // const orderBy =  req.query.orderBy;
     const filterfield = req.query.filterfield;
     const filtervalue = req.query.filtervalue;
-    const sd = req.query.sd;
+    // const sd = req.query.sd;
 
     let sql = "";    
 
     if (filterfield === undefined) {
-        sql = `SELECT * FROM vstplugins ORDER BY ${orderBy} ${sd}`;        
+        sql = `SELECT * FROM vstplugins`;  //ORDER BY ${orderBy} ${sd}
     } else {
-        sql = `SELECT * FROM vstplugins WHERE ${filterfield} LIKE '${filtervalue}' ORDER BY ${orderBy} ${sd}`; 
+        sql = `SELECT * FROM vstplugins WHERE ${filterfield} LIKE '${filtervalue}'`;  //ORDER BY ${orderBy} ${sd}
     }
 
     db.all(sql, [], (err, rows) => {

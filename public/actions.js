@@ -1,5 +1,6 @@
 const form = document.getElementById('vstpluginsForm');
 const ulform = document.getElementById('fileUploadForm');
+const TableLayout = document.getElementById('TableLayout');
 const tableBody = document.getElementById('vstpluginsTableBody');
 const srchResults = document.getElementById('searchTable');
 // const tableHeader = document.getElementById('vstpluginsTableHeader');
@@ -31,10 +32,10 @@ showMngtIcons();
 
 // Fetch and display products
 async function loadProducts(orderBy, filterfield, layout, sortDir) {
-    tableBody.innerHTML = '';    
+    tableBody.innerHTML = '';      
     gridLayout.innerHTML = ''; 
 
-    const tableHeader = document.getElementById('vstpluginsTableHeader');    
+    // const tableHeader = document.getElementById('vstpluginsTableHeader');    
     
     let url = "";
     let filtervalue = "";   
@@ -48,12 +49,10 @@ async function loadProducts(orderBy, filterfield, layout, sortDir) {
         }  
     } else {
         sortDirection = 'ASC'
-    }
-
-    // console.log(sortDirection);
+    }    
 
     if (filterfield === undefined || filterfield === '') {
-        url = `/api/vstplugins?orderBy=${orderBy}&sd=${sortDirection}`;
+        url = `/api/vstplugins`; // ?orderBy=${orderBy}&sd=${sortDirection}
     } else {
         if (filterfield === 'id') //database column id does not match html id
             filtervalue = document.getElementById('vstID').value;
@@ -62,7 +61,7 @@ async function loadProducts(orderBy, filterfield, layout, sortDir) {
         else
             filtervalue = document.getElementById(filterfield).value;
         
-        url = `/api/vstplugins?orderBy=${orderBy}&filterfield=${filterfield}&filtervalue=${filtervalue}&sd=${sortDirection}`;
+        url = `/api/vstplugins?filterfield=${filterfield}&filtervalue=${filtervalue}`;
     }      
 
     let row = document.createElement('tr');  
@@ -72,21 +71,15 @@ async function loadProducts(orderBy, filterfield, layout, sortDir) {
     const response = await fetch(url);
     const result = await response.json();        
     
-    n = result.data.length;        
+    n = result.data.length;     
+   
+    const resData = sortData(result.data, sortDirection, orderBy);   
         
-    result.data.forEach(vstplugins => {          
+    resData.forEach(vstplugins => {          
 
         const src = `./plugins/${vstplugins.name}.vst3`;
         const saSrc = `./plugins/${vstplugins.name}.exe`;
-        const instSA = vstplugins.standalone === '1' ? `<a href="${saSrc}"><button id="btnInstSA${vstplugins.id}" class="formAction">SA</button></a>` : ``;
-
-        const dlgDelete = `<dialog class="modal" id="modal${vstplugins.id}"> 
-                        <img class="dialogImg" src="images\\Exclamation.png"/>
-                        <span><b>Delete Record</b></span>
-                        <p>Are you sure you want to delete: <b>${vstplugins.name}</b></p>
-                        <button id="btnYes${vstplugins.id}" class="formAction">Yes</button>
-                        <button id="btnNo${vstplugins.id}" class="formAction">No</button>                            
-                    </dialog>`;
+        const instSA = vstplugins.standalone === '1' ? `<a href="${saSrc}"><button id="btnInstSA${vstplugins.id}" class="formAction">SA</button></a>` : ``;      
 
         const dlgInstall = `<dialog class="modal" id="instModal${vstplugins.id}">                            
                         <img class="dialogImg" src="images\\Exclamation.png"/>
@@ -101,10 +94,13 @@ async function loadProducts(orderBy, filterfield, layout, sortDir) {
         const displayName = vstplugins.name.replace("_", " ").replace("-"," ");       
         
         if (layout === 'table'){
+
+            TableLayout.style.display = "contents";            
+            // TableLayout.style.visibility = "visible";
+            gridLayout.style.visibility = "hidden";
+
             row = document.createElement('tr');   
-            if(tableHeader.classList.contains("tHeader_hidden")) {
-                tableHeader.classList.replace("tHeader_hidden","tHeader");
-            }
+            
             row.innerHTML = `
                 <td data-cell="id">${vstplugins.id}</td>
                 <td data-cell="name"><span class="tblTitle" onclick="loadROForm(${vstplugins.id})">${displayName}</span></td>                
@@ -123,18 +119,18 @@ async function loadProducts(orderBy, filterfield, layout, sortDir) {
     
                     ${dlgInstall}   
                     
-                </td>
-            `;
+                </td>`;
             tableBody.appendChild(row);  
+            
             // reloadApp('#TableLayout');
 
         } else if (layout === 'grid') { 
-            div = document.createElement('div'); 
-            div.setAttribute('class', 'GLitems');     
 
-            if(tableHeader.classList.contains("tHeader")) {
-                tableHeader.classList.replace("tHeader","tHeader_hidden");
-            }
+            TableLayout.style.display = "none";
+            gridLayout.style.visibility = "visible";
+
+            div = document.createElement('div'); 
+            div.setAttribute('class', 'GLitems');   
             
             div.innerHTML = `                 
                 <div class="img-wrap">
@@ -143,9 +139,8 @@ async function loadProducts(orderBy, filterfield, layout, sortDir) {
                     </div>
                     <div class="popover"><p>${vstplugins.description}</p></div>
                     <br/>
-                    <div><span>${vstplugins.id}: ${displayName}</span>
-                                    
-                        <!-- <i id="deleteIconG" class="ph-bold ph-trash icons" onclick="deleteProduct(${vstplugins.id})"></i> -->
+                    <div><span>${vstplugins.id}: ${displayName}</span>                                    
+                        
                         <i id="installIcon" class="ph-bold ph-download icons" onclick="installVST(${vstplugins.id})"></i>
                     </div>
                 </div>
@@ -162,6 +157,7 @@ async function loadProducts(orderBy, filterfield, layout, sortDir) {
     
 }
 
+// Change icon in Table Header...
 const thName = document.getElementById('thName');
 const iconName = document.getElementById('iconName');   
 const thType = document.getElementById('thType');
@@ -306,7 +302,7 @@ function deleteProduct(id) {
     const btnNo = document.getElementById("btnDelNo");
     const n = document.getElementById('RO-Name').innerText;
     const delMsg = `Are you sure you want to Delete: ${id}: ${n}?`;
-    document.getElementById('delMsg').innerText = delMsg;    
+    document.getElementById('delMsg').innerText = delMsg;        
 
     modal.showModal();
     
@@ -366,7 +362,7 @@ async function searchDB() {
 
 async function loadSearchRec(n) {
    
-    const url = `/api/vstplugins?orderBy=name&filterfield=name&filtervalue=${n}&sd=ASC`;    
+    const url = `/api/vstplugins?filterfield=name&filtervalue=${n}`;    
     const response = await fetch(url);
     const result = await response.json();  
 
@@ -546,6 +542,46 @@ function showMngtIcons() {
             formUpload.classList.replace('fileUpload', 'fileUpload-hidden');
         }
     }
+}
+
+function sortData(dataArray, direction, field) {    
+
+    if (field === 'name') {
+        if (direction === 'ASC') {
+            dataArray.sort((a, b) => a.name.localeCompare(b.name));
+        } else if (direction === 'DESC') {
+            dataArray.sort((a, b) => b.name.localeCompare(a.name));
+        }
+        return dataArray;
+    }
+
+    if (field === 'type') {
+        if (direction === 'ASC') {
+            dataArray.sort((a, b) => a.type.localeCompare(b.type));
+        } else if (direction === 'DESC') {
+            dataArray.sort((a, b) => b.type.localeCompare(a.type));
+        }
+        return dataArray;
+    }
+
+    if (field === 'category') {
+        if (direction === 'ASC') {
+            dataArray.sort((a, b) => a.category.localeCompare(b.category));
+        } else if (direction === 'DESC') {
+            dataArray.sort((a, b) => b.category.localeCompare(a.category));
+        }
+        return dataArray;
+    }
+
+    if (field === 'folder') {
+        if (direction === 'ASC') {
+            dataArray.sort((a, b) => a.folder.localeCompare(b.folder));
+        } else if (direction === 'DESC') {
+            dataArray.sort((a, b) => b.folder.localeCompare(a.folder));
+        }
+        return dataArray;
+    }
+    
 }
 
 // Initial load of page view

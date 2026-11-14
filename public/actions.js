@@ -585,4 +585,4 @@ function sortData(dataArray, direction, field) {
 }
 
 // Initial load of page view
-loadProducts('name','','grid');
+loadProducts('name','','table');

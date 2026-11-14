@@ -312,14 +312,14 @@ table {
     width: 100%;
 }
 
-.tHeader {
-    background-color: hsl(0 0% 0% / 0.7);
-    color: whitesmoke;
-    display:table-header-group;
-    padding: 10px 30px 20px;
+.tHeader, th {
+    background-color: hsl(0 0% 0% / 0.05);
+    color: #222;
+    /* display:table-header-group; */
+    padding: 8px;
     /* border: 0.5px solid #443838; */
     font-size: 1rem;
-    text-align: center; 
+    text-align: left; 
     white-space: nowrap;
 }
 
@@ -327,11 +327,12 @@ table {
     display:none;
 } */
 
-td, th { 
+td { 
     /* border: 0.5px solid #443838; */
-    padding: 8px; 
+    padding: 10px; 
     font-size: 1rem;
     text-align: left; 
+    vertical-align: top;
 }
 
 .tblTitle {    
@@ -361,6 +362,7 @@ td, th {
 
     td::before {
         content: attr(data-cell) ": ";
+        color:#222;
         font-weight: 700;
         text-transform: capitalize;
     }
@@ -376,11 +378,11 @@ th.sortable:hover {
 }
 
 tr:nth-of-type(even) {
-    background: hsl(0 0% 0% / 0.5);
+    background: hsl(0 0% 0% / 0.1);
 }
 
 tr:nth-of-type(odd) {
-    background: hsl(0 0% 0% / 0.3);
+    background: hsl(0 0% 0% / 0.25);
 }
 
 .title {    

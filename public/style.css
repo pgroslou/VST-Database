@@ -316,23 +316,19 @@ table {
     background-color: hsl(0 0% 0% / 0.05);
     color: #222;
     /* display:table-header-group; */
-    padding: 8px;
+    padding: 8px;    
     /* border: 0.5px solid #443838; */
     font-size: 1rem;
     text-align: left; 
     white-space: nowrap;
 }
 
-/* .tHeader_hidden {
-    display:none;
-} */
-
 td { 
     /* border: 0.5px solid #443838; */
     padding: 10px; 
     font-size: 1rem;
     text-align: left; 
-    vertical-align: top;
+    vertical-align: top;    
 }
 
 .tblTitle {    

@@ -27,6 +27,7 @@ let plugincode = "";
 let sortDirection = 'ASC';
 let tLayout = '';
 let token = localStorage.getItem('token'); 
+let url = "";
 
 showMngtIcons();
 
@@ -37,7 +38,7 @@ async function loadProducts(orderBy, filterfield, layout, sortDir) {
 
     // const tableHeader = document.getElementById('vstpluginsTableHeader');    
     
-    let url = "";
+    // let url = "";
     let filtervalue = "";   
     let n = 0; 
         
@@ -150,8 +151,8 @@ async function loadProducts(orderBy, filterfield, layout, sortDir) {
             `; 
             gridLayout.appendChild(div);
         }
-    });    
-    
+    });        
+        
     // reloadApp('#GridLayout');
     LoadMsg(`${n} VST(s) Found`); 
     

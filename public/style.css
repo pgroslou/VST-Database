@@ -374,7 +374,8 @@ td {
 
 th.sortable:hover {
     cursor: pointer;
-    background: #bc2434;  
+    background: #bc2434;
+    color:whitesmoke;  
 }
 
 tr:nth-of-type(even) {

@@ -41,6 +41,7 @@ async function loadProducts(orderBy, filterfield, layout, sortDir) {
     // let url = "";
     let filtervalue = "";   
     let n = 0; 
+    let cell;
         
     if (sortDir === 'both') {
         if (sortDirection === 'ASC') {
@@ -74,9 +75,9 @@ async function loadProducts(orderBy, filterfield, layout, sortDir) {
     
     n = result.data.length;     
    
-    const resData = sortData(result.data, sortDirection, orderBy);   
+    sortData(result.data, sortDirection, orderBy);   
         
-    resData.forEach(vstplugins => { 
+    result.data.forEach(vstplugins => { 
 
         const displayName = vstplugins.name.replace("_", " ").replace("-"," ");       
         
@@ -85,26 +86,63 @@ async function loadProducts(orderBy, filterfield, layout, sortDir) {
             TableLayout.style.display = "contents";            
             // TableLayout.style.visibility = "visible";
             gridLayout.style.visibility = "hidden";
-
-            row = document.createElement('tr');   
             
-            row.innerHTML = `
-                <td data-cell="id">${vstplugins.id}</td>
-                <td data-cell="name"><span class="tblTitle" onclick="loadROForm(${vstplugins.id})">${displayName}</span></td>                
-                <td data-cell="type">${vstplugins.type}</td>                
-                <td data-cell="category">${vstplugins.category}</td>
-                <td data-cell="folder">${vstplugins.folder}</td>
-                <td data-cell="description">${vstplugins.description}</td>                    
-                <td data-cell="Screenshot">
-                    <img class="fit-picture" src="images\\${vstplugins.name}.png" onclick="loadROForm(${vstplugins.id})" loaded="lazy"/>
-                </td>
-                <td data-cell="Actions"> 
-                    <div class="icons">                        
-                        <i class="ph-bold ph-download" onclick="installVST('${vstplugins.name}')"></i>
-                    </div>
-                    <div></div>
-                </td>`;
-            tableBody.appendChild(row);  
+            row = document.createElement('tr');              
+            
+            cell = document.createElement('td');
+            cell.textContent = vstplugins.id;
+            row.appendChild(cell);
+
+            cell = document.createElement('td');
+            cell.textContent = vstplugins.name;
+            row.appendChild(cell);
+
+            cell = document.createElement('td');
+            cell.textContent = vstplugins.type;
+            row.appendChild(cell);
+
+            cell = document.createElement('td');
+            cell.textContent = vstplugins.category;
+            row.appendChild(cell);
+
+            cell = document.createElement('td');
+            cell.textContent = vstplugins.folder;
+            row.appendChild(cell);
+
+            cell = document.createElement('td');
+            cell.textContent = vstplugins.description;
+            row.appendChild(cell);
+
+            cell = document.createElement('td');
+            cell.innerHTML = `<img class="fit-picture" src="images/${vstplugins.name}.png" onclick="loadROForm(${vstplugins.id})" loaded="lazy"/>`;
+            row.appendChild(cell);
+
+            cell = document.createElement('td');
+            cell.innerHTML = `<div class="icons">                        
+                         <i class="ph-bold ph-download" onclick="installVST('${vstplugins.name}')"></i>
+                     </div>`;
+            row.appendChild(cell);
+            
+
+
+            // row.innerHTML = `
+            //     <td data-cell="id">${vstplugins.id}</td>
+            //     <td data-cell="name"><span class="tblTitle" onclick="loadROForm(${vstplugins.id})">${displayName}</span></td>                
+            //     <td data-cell="type">${vstplugins.type}</td>                
+            //     <td data-cell="category">${vstplugins.category}</td>
+            //     <td data-cell="folder">${vstplugins.folder}</td>
+            //     <td data-cell="description">${vstplugins.description}</td>                    
+            //     <td data-cell="Screenshot">
+            //         <img class="fit-picture" src="images\\${vstplugins.name}.png" onclick="loadROForm(${vstplugins.id})" loaded="lazy"/>
+            //     </td>
+            //     <td data-cell="Actions"> 
+            //         <div class="icons">                        
+            //             <i class="ph-bold ph-download" onclick="installVST('${vstplugins.name}')"></i>
+            //         </div>
+            //         <div></div>
+            //     </td>`;
+            tableBody.appendChild(row); 
+            
             
             // reloadApp('#TableLayout');
 
@@ -544,8 +582,7 @@ function sortData(dataArray, direction, field) {
             dataArray.sort((a, b) => a.name.localeCompare(b.name));
         } else if (direction === 'DESC') {
             dataArray.sort((a, b) => b.name.localeCompare(a.name));
-        }
-        return dataArray;
+        }        
     }
 
     if (field === 'type') {
@@ -554,7 +591,6 @@ function sortData(dataArray, direction, field) {
         } else if (direction === 'DESC') {
             dataArray.sort((a, b) => b.type.localeCompare(a.type));
         }
-        return dataArray;
     }
 
     if (field === 'category') {
@@ -563,7 +599,6 @@ function sortData(dataArray, direction, field) {
         } else if (direction === 'DESC') {
             dataArray.sort((a, b) => b.category.localeCompare(a.category));
         }
-        return dataArray;
     }
 
     if (field === 'folder') {
@@ -572,7 +607,6 @@ function sortData(dataArray, direction, field) {
         } else if (direction === 'DESC') {
             dataArray.sort((a, b) => b.folder.localeCompare(a.folder));
         }
-        return dataArray;
     }
     
 }

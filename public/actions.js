@@ -76,21 +76,7 @@ async function loadProducts(orderBy, filterfield, layout, sortDir) {
    
     const resData = sortData(result.data, sortDirection, orderBy);   
         
-    resData.forEach(vstplugins => {          
-
-        const src = `./plugins/${vstplugins.name}.vst3`;
-        const saSrc = `./plugins/${vstplugins.name}.exe`;
-        const instSA = vstplugins.standalone === '1' ? `<a href="${saSrc}"><button id="btnInstSA${vstplugins.id}" class="formAction">SA</button></a>` : ``;      
-
-        const dlgInstall = `<dialog class="modal" id="instModal${vstplugins.id}">                            
-                        <img class="dialogImg" src="images\\Exclamation.png"/>
-                        <span><b>Install VST</b></span>
-                        <p>Are you sure you want to install: <b>${vstplugins.name}</b></p>                    
-                        
-                        <a href="${src}"><button id="btnInstYes${vstplugins.id}" class="formAction">VST</button></a>
-                        ${instSA}
-                        <button id="btnInstNo${vstplugins.id}" class="formAction">No</button>                            
-                    </dialog>`;
+    resData.forEach(vstplugins => { 
 
         const displayName = vstplugins.name.replace("_", " ").replace("-"," ");       
         
@@ -114,12 +100,9 @@ async function loadProducts(orderBy, filterfield, layout, sortDir) {
                 </td>
                 <td data-cell="Actions"> 
                     <div class="icons">                        
-                        <i class="ph-bold ph-download" onclick="installVST(${vstplugins.id})"></i>
+                        <i class="ph-bold ph-download" onclick="installVST('${vstplugins.name}')"></i>
                     </div>
                     <div></div>
-    
-                    ${dlgInstall}   
-                    
                 </td>`;
             tableBody.appendChild(row);  
             
@@ -142,13 +125,10 @@ async function loadProducts(orderBy, filterfield, layout, sortDir) {
                     <br/>
                     <div><span>${vstplugins.id}: ${displayName}</span>                                    
                         
-                        <i id="installIcon" class="ph-bold ph-download icons" onclick="installVST(${vstplugins.id})"></i>
+                        <i id="installIcon" class="ph-bold ph-download icons" onclick="installVST('${vstplugins.name}')"></i>
                     </div>
                 </div>
-                <div></div>
-               
-                ${dlgInstall}                                  
-            `; 
+                <div></div>`; 
             gridLayout.appendChild(div);
         }
     });        
@@ -269,7 +249,7 @@ async function loadROForm(id) {
     document.getElementById("form-picture").src = `images\\${vstname}.png`;
 
     document.getElementById("btnEdit").setAttribute("onclick", `loadForm(${id})`); 
-    document.getElementById("installIcon").setAttribute("onclick", `installVST(${id})`);
+    document.getElementById("installIcon").setAttribute("onclick", `installVST('${vstName}')`);
     document.getElementById("deleteIcon").setAttribute("onclick", `deleteProduct(${id})`);    
 
     switchForms(false, false);
@@ -417,12 +397,24 @@ function getFormValues() {
     plugincode = document.getElementById('plugincode').value;        
 }
 
-function installVST(id) {
-    const btnInst = document.getElementById("install-btn" + id);
-    const instModal = document.getElementById("instModal" + id);
-    const btnInstYes = document.getElementById("btnInstYes" + id);    
-    const btnInstNo = document.getElementById("btnInstNo" + id);
-    const btnInstSA = document.getElementById("btnInstSA" + id);
+function installVST(name) {
+
+    const src = `./plugins/${name}.vst3`;
+    const saSrc = `./plugins/${name}.exe`;
+    // const instSA = vstplugins.standalone === '1' ? `<a href="${saSrc}"><button id="btnInstSA${vstplugins.id}" class="formAction">SA</button></a>` : ``;      
+
+    const btnInst = document.getElementById("install-btn");
+    const instModal = document.getElementById("instModal");
+    const btnInstYes = document.getElementById("btnInstYes");    
+    const btnInstNo = document.getElementById("btnInstNo");
+    const btnInstSA = document.getElementById("btnInstSA");
+    const VSTName = document.getElementById('VSTName');
+    VSTName.textContent = name;
+    
+    const instVST = document.getElementById('instVST');    
+    const instSA = document.getElementById('instSA');
+    instVST.setAttribute('href', src);
+    instSA.setAttribute('href', saSrc);
 
     instModal.showModal();   
 

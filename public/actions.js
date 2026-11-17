@@ -28,12 +28,13 @@ let sortDirection = 'ASC';
 let tLayout = '';
 let token = localStorage.getItem('token'); 
 let url = "";
+let displayName = "";
 
 showMngtIcons();
 
 // Fetch and display products
 async function loadProducts(orderBy, filterfield, layout, sortDir) {
-    tableBody.innerHTML = '';      
+    // tableBody.innerHTML = '';      
     gridLayout.innerHTML = ''; 
 
     // const tableHeader = document.getElementById('vstpluginsTableHeader');    
@@ -65,8 +66,7 @@ async function loadProducts(orderBy, filterfield, layout, sortDir) {
         
         url = `/api/vstplugins?filterfield=${filterfield}&filtervalue=${filtervalue}`;
     }      
-
-    let row = document.createElement('tr');  
+    
     let div = document.createElement('div'); 
     div.setAttribute('class', 'GridLayout');   
 
@@ -74,77 +74,24 @@ async function loadProducts(orderBy, filterfield, layout, sortDir) {
     const result = await response.json();        
     
     n = result.data.length;     
+    let x = 0;
    
     sortData(result.data, sortDirection, orderBy);   
         
+    // const rows = document.querySelectorAll('tbody > tr');
+    
+    
     result.data.forEach(vstplugins => { 
-
-        const displayName = vstplugins.name.replace("_", " ").replace("-"," ");       
         
         if (layout === 'table'){
-
+            
             TableLayout.style.display = "contents";            
             // TableLayout.style.visibility = "visible";
-            gridLayout.style.visibility = "hidden";
+            gridLayout.style.visibility = "hidden";           
             
-            row = document.createElement('tr');              
-            
-            cell = document.createElement('td');
-            cell.textContent = vstplugins.id;
-            row.appendChild(cell);
+            loadTable2(vstplugins, x);              
 
-            cell = document.createElement('td');
-            cell.textContent = vstplugins.name;
-            row.appendChild(cell);
-
-            cell = document.createElement('td');
-            cell.textContent = vstplugins.type;
-            row.appendChild(cell);
-
-            cell = document.createElement('td');
-            cell.textContent = vstplugins.category;
-            row.appendChild(cell);
-
-            cell = document.createElement('td');
-            cell.textContent = vstplugins.folder;
-            row.appendChild(cell);
-
-            cell = document.createElement('td');
-            cell.textContent = vstplugins.description;
-            row.appendChild(cell);
-
-            cell = document.createElement('td');
-            cell.innerHTML = `<img class="fit-picture" src="images/${vstplugins.name}.png" onclick="loadROForm(${vstplugins.id})" loaded="lazy"/>`;
-            row.appendChild(cell);
-
-            cell = document.createElement('td');
-            cell.innerHTML = `<div class="icons">                        
-                         <i class="ph-bold ph-download" onclick="installVST('${vstplugins.name}')"></i>
-                     </div>`;
-            row.appendChild(cell);
-            
-
-
-            // row.innerHTML = `
-            //     <td data-cell="id">${vstplugins.id}</td>
-            //     <td data-cell="name"><span class="tblTitle" onclick="loadROForm(${vstplugins.id})">${displayName}</span></td>                
-            //     <td data-cell="type">${vstplugins.type}</td>                
-            //     <td data-cell="category">${vstplugins.category}</td>
-            //     <td data-cell="folder">${vstplugins.folder}</td>
-            //     <td data-cell="description">${vstplugins.description}</td>                    
-            //     <td data-cell="Screenshot">
-            //         <img class="fit-picture" src="images\\${vstplugins.name}.png" onclick="loadROForm(${vstplugins.id})" loaded="lazy"/>
-            //     </td>
-            //     <td data-cell="Actions"> 
-            //         <div class="icons">                        
-            //             <i class="ph-bold ph-download" onclick="installVST('${vstplugins.name}')"></i>
-            //         </div>
-            //         <div></div>
-            //     </td>`;
-            tableBody.appendChild(row); 
-            
-            
-            // reloadApp('#TableLayout');
+            x++;                                             
 
         } else if (layout === 'grid') { 
 
@@ -153,6 +100,8 @@ async function loadProducts(orderBy, filterfield, layout, sortDir) {
 
             div = document.createElement('div'); 
             div.setAttribute('class', 'GLitems');   
+
+            displayName = vstplugins.name.replace("_", " ").replace("-"," "); 
             
             div.innerHTML = `                 
                 <div class="img-wrap">
@@ -169,7 +118,9 @@ async function loadProducts(orderBy, filterfield, layout, sortDir) {
                 <div></div>`; 
             gridLayout.appendChild(div);
         }
-    });        
+    });  
+    
+    // hideEmptyRows(); 
         
     // reloadApp('#GridLayout');
     LoadMsg(`${n} VST(s) Found`); 
@@ -611,5 +562,39 @@ function sortData(dataArray, direction, field) {
     
 }
 
+async function loadTable2(vstplugins, x) {
+
+    displayName = vstplugins.name.replace("_", " ").replace("-"," "); 
+    
+    const rows = document.querySelectorAll('tbody > tr');                       
+    const cells = Array.from(rows[x].children);        
+ 
+    cells[0].innerText = vstplugins.id;
+    // cells[0].classList.remove('hide-cell');
+    cells[1].innerHTML = `<span class="tblTitle" onclick="loadROForm(${vstplugins.id})">${displayName}</span>` ;    
+    cells[2].innerText = vstplugins.type;
+    cells[3].innerText = vstplugins.category;
+    cells[4].innerText = vstplugins.folder;
+    cells[5].innerText = vstplugins.description;
+    cells[6].innerHTML = `<img class="fit-picture" src="images/${vstplugins.name}.png" onclick="loadROForm(${vstplugins.id})" loaded="lazy"/>`;    
+    cells[7].innerHTML = `<div class="icons"><i class="ph-bold ph-download" onclick="installVST('${vstplugins.name}')"></i></div>`;    
+    
+}
+
+function hideEmptyRows() {
+
+    const rows = document.querySelectorAll('tbody > tr');    
+
+    rows.forEach(row => {
+        cells = Array.from(row.children);
+        if(cells[0].innerText === '') {
+            cells.forEach(cell => {
+                cell.classList.add('hide-cell');                
+            });
+        }
+    });    
+    
+}
+
 // Initial load of page view
-loadProducts('name','','table');
+loadProducts('name','','grid');

@@ -7,6 +7,7 @@
     <title>VST Database</title>
         <!-- Link to your separate CSS file -->
     <link rel="stylesheet" href="style.css">  
+    <script defer src="actions.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2"></script>  
 </head>
 <body>    
@@ -29,18 +30,18 @@
             <form id="vstpluginsForm" method="post" enctype="multipart/form-data">
                 <div class="formdesign">
                     <div>
-                        <button type="button" id="Filter_ID" class="formAction" onclick="loadProducts('name', 'id', 'table')">ID:</button>
+                        <button type="button" id="Filter_ID" class="formAction" onclick="loadProducts('name', 'id', 'grid')">ID:</button>
                         <span>Note: use % as a wild card for your searches.</span>
                         <input type="text" id="vstID" placeholder="ID">
                     </div>
                 
                     <div>
-                        <button type="button" id="Filter_Name" class="formAction" onclick="loadProducts('name', 'name', 'table')">Name:</button><br/>
+                        <button type="button" id="Filter_Name" class="formAction" onclick="loadProducts('name', 'name', 'grid')">Name:</button><br/>
                         <input type="text" id="name" placeholder="VST Name" required>
                     </div>
                 
                     <div>
-                        <button type="button" id="Filter_Folder" class="formAction" onclick="loadProducts('name', 'folder', 'table')">Folder:</button><br/>
+                        <button type="button" id="Filter_Folder" class="formAction" onclick="loadProducts('name', 'folder', 'grid')">Folder:</button><br/>
                         <input type="text" id="folder" placeholder="HISE Project folder" required>
                     </div>
                 
@@ -49,12 +50,12 @@
                         <input type="text" id="vstversion" placeholder="VST Version #"/>
                     </div>    
                     <div>
-                        <button type="button" id="Filter_PluginCode" class="formAction" onclick="loadProducts('name', 'plugincode', 'table')">Plugin Code:</button><br/>
+                        <button type="button" id="Filter_PluginCode" class="formAction" onclick="loadProducts('name', 'plugincode', 'grid')">Plugin Code:</button><br/>
                         <input type="text" id="plugincode" placeholder="Plugin Code"/>
                     </div>
                 
                     <div>
-                        <button type="button" id="Filter_Type" class="formAction" onclick="loadProducts('name', 'type', 'table')">Type:</button>
+                        <button type="button" id="Filter_Type" class="formAction" onclick="loadProducts('name', 'type', 'grid')">Type:</button>
                     
                         <select name="type" id="type" form="vstpluginsForm" required>        
                             <option value="Instrument">Instrument</option>
@@ -62,12 +63,12 @@
                         </select>
                     </div>
                     <div>
-                        <button type="button" id="Filter_Standalone" class="formAction" onclick="loadProducts('name', 'standalone', 'table')">Standalone:</button>
+                        <button type="button" id="Filter_Standalone" class="formAction" onclick="loadProducts('name', 'standalone', 'grid')">Standalone:</button>
                         <input type="checkbox" id="standalone" name="standalone">
                     </div>
                 
                     <div>
-                        <button type="button" id="Filter_Category" class="formAction" onclick="loadProducts('name', 'category', 'table')">Category:</button>
+                        <button type="button" id="Filter_Category" class="formAction" onclick="loadProducts('name', 'category', 'grid')">Category:</button>
                     
                         <select name="category" id="category" form="vstpluginsForm" required>        
                             <option value="Sampler">Sampler</option>
@@ -273,6 +274,78 @@
         </thead> 
         <tbody id="vstpluginsTableBody">
              <!-- Dynamic content goes here  -->
+            <tr>
+                <td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+            </tr>
+            <tr>
+                <td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+            </tr>
+            <tr>
+                <td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+            </tr>
+            <tr>
+                <td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+            </tr>
+            <tr>
+                <td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+            </tr>
+            <tr>
+                <td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+            </tr>
+            <tr>
+                <td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+            </tr>
+            <tr>
+                <td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+            </tr>
+             <tr>
+                <td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+            </tr>
+             <tr>
+                <td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+            </tr>
+            <tr>
+                <td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+            </tr>
+            <tr>
+                <td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+            </tr>
+            <tr>
+                <td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+            </tr>
+            <tr>
+                <td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+            </tr>
+            <tr>
+                <td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+            </tr>
+            <tr>
+                <td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+            </tr>
+            <tr>
+                <td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+            </tr>
+            <tr>
+                <td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+            </tr>
+             <tr>
+                <td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+            </tr>
+             <tr>
+                <td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+            </tr>
+            <tr>
+                <td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+            </tr>
+            <tr>
+                <td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+            </tr>
+            <tr>
+                <td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+            </tr>
+            <tr>
+                <td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+            </tr>
         </tbody>
     </table>
 
@@ -284,6 +357,6 @@
     <!-- <a href="#TableLayout">Top of Table</a> -->
     <hr>
 
-    <script src="actions.js"></script>
+    
 </body>
 </html>

@@ -59,21 +59,15 @@ async function loadProducts(orderBy, filterfield, layout, sortDir) {
         filtervalue = document.getElementById(filterfield).value;        
         url = `/api/vstplugins?filterfield=${filterfield}&filtervalue=${filtervalue}`;
     }      
-
-    // url = `/api/vstplugins`;
-    
+        
     const response = await fetch(url);
-    const result = await response.json();        
-
-    // let div = document.createElement('div'); 
-    // div.setAttribute('class', 'GridLayout');   
+    const result = await response.json();            
     
     n = result.data.length;         
    
     sortData(result.data, sortDirection, orderBy);   
     
     await loadTable(result.data); 
-
     await loadGrid(result.data);             
     
     if (layout === 'table'){

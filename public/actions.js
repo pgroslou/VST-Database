@@ -34,11 +34,9 @@ let displayName = "";
 showMngtIcons();
 
 // Fetch and display products
-async function loadProducts(orderBy, layout, sortDir) {
+async function loadProducts(orderBy, filterfield, layout, sortDir) {
     // tableBody.innerHTML = '';      
-    gridLayout.innerHTML = ''; 
-
-    // const tableHeader = document.getElementById('vstpluginsTableHeader');    
+    gridLayout.innerHTML = '';     
     
     // let url = "";
     let filtervalue = "";   
@@ -55,72 +53,41 @@ async function loadProducts(orderBy, layout, sortDir) {
         sortDirection = 'ASC'
     }    
 
-    // if (filterfield === undefined || filterfield === '') {
-    //     url = `/api/vstplugins`; // ?orderBy=${orderBy}&sd=${sortDirection}
-    // } else {
-    //     if (filterfield === 'id') //database column id does not match html id
-    //         filtervalue = document.getElementById('vstID').value;
-    //     else if (filterfield === 'standalone') 
-    //         filtervalue = document.getElementById(filterfield).checked ? '1' : '0';
-    //     else
-    //         filtervalue = document.getElementById(filterfield).value;
-        
-    //     url = `/api/vstplugins?filterfield=${filterfield}&filtervalue=${filtervalue}`;
-    // }      
+    if (filterfield === undefined || filterfield === '') {
+        url = `/api/vstplugins`; // ?orderBy=${orderBy}&sd=${sortDirection}
+    } else {
+        filtervalue = document.getElementById(filterfield).value;        
+        url = `/api/vstplugins?filterfield=${filterfield}&filtervalue=${filtervalue}`;
+    }      
 
-    url = `/api/vstplugins`;
-
-    let div = document.createElement('div'); 
-    div.setAttribute('class', 'GridLayout');   
-
+    // url = `/api/vstplugins`;
+    
     const response = await fetch(url);
     const result = await response.json();        
+
+    // let div = document.createElement('div'); 
+    // div.setAttribute('class', 'GridLayout');   
     
     n = result.data.length;         
    
     sortData(result.data, sortDirection, orderBy);   
     
-    await loadTable2(result.data);              
+    await loadTable(result.data); 
+
+    await loadGrid(result.data);             
     
-    result.data.forEach(vstplugins => { 
+    if (layout === 'table'){
         
-        if (layout === 'table'){
-            
-            TableLayout.style.display = "contents";                        
-            gridLayout.style.visibility = "hidden";           
+        TableLayout.style.display = "contents";                                
+        gridLayout.style.display = "none";  
 
-        } else if (layout === 'grid') { 
+    } else if (layout === 'grid') { 
 
-            TableLayout.style.display = "none";
-            gridLayout.style.visibility = "visible";
-
-            div = document.createElement('div'); 
-            div.setAttribute('class', 'GLitems');   
-
-            displayName = vstplugins.name.replace("_", " ").replace("-"," "); 
-            
-            div.innerHTML = `                 
-                <div class="img-wrap">
-                    <div>
-                        <img class="GLImage" src="./images/${vstplugins.name}.png" onClick="loadROForm(${vstplugins.id})" loaded="lazy"/>
-                    </div>
-                    <div class="popover"><p>${vstplugins.description}</p></div>
-                    <br/>
-                    <div><span>${vstplugins.id}: ${displayName}</span>                                    
-                        
-                        <i id="installIcon" class="ph-bold ph-download icons" onclick="installVST('${vstplugins.name}')"></i>
-                    </div>
-                </div>
-                <div></div>`; 
-            gridLayout.appendChild(div);
-        }
-    });  
+        TableLayout.style.display = "none";        
+        gridLayout.style.display = "grid";
+    }        
     
-    // hideEmptyRows(); 
-        
-    // reloadApp('#GridLayout');
-    LoadMsg(`${n} VST(s) Found`); 
-    
+    LoadMsg(`${n} VST(s) Found`);     
 }
 
 // Change icon in Table Header...
@@ -558,7 +525,7 @@ function sortData(dataArray, direction, field) {
     
 }
 
-async function loadTable2(data) {
+async function loadTable(data) {
 
     let x = 0;
     
@@ -601,20 +568,34 @@ async function loadTable2(data) {
     
 }
 
-// function hideEmptyRows() {
+async function loadGrid(data) {
 
-//     const rows = document.querySelectorAll('tbody > tr');    
+    // let div = document.createElement('div'); 
+    // div.setAttribute('class', 'GridLayout');   
 
-//     rows.forEach(row => {
-//         cells = Array.from(row.children);
-//         if(cells[0].innerText === '') {
-//             cells.forEach(cell => {
-//                 cell.classList.add('hide-cell');                
-//             });
-//         }
-//     });    
+    data.forEach(vstplugins => {
+
+        div = document.createElement('div'); 
+        div.setAttribute('class', 'GLitems');   
     
-// }
+        displayName = vstplugins.name.replace("_", " ").replace("-"," "); 
+                
+        div.innerHTML = `                 
+            <div class="img-wrap">
+                <div>
+                    <img class="GLImage" src="./images/${vstplugins.name}.png" onClick="loadROForm(${vstplugins.id})" loaded="lazy"/>
+                </div>
+                <div class="popover"><p>${vstplugins.description}</p></div>
+                <br/>
+                <div><span>${vstplugins.id}: ${displayName}</span>                                    
+                    
+                    <i id="installIcon" class="ph-bold ph-download icons" onclick="installVST('${vstplugins.name}')"></i>
+                </div>
+            </div>`; 
+        gridLayout.appendChild(div);
+    });
+
+}
 
 // Initial load of page view
 loadProducts('name','','table');

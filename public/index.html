@@ -30,18 +30,21 @@
             <form id="vstpluginsForm" method="post" enctype="multipart/form-data">
                 <div class="formdesign">
                     <div>
-                        <button type="button" id="Filter_ID" class="formAction" onclick="loadProducts('name', 'id', 'grid')">ID:</button>
-                        <span>Note: use % as a wild card for your searches.</span>
+                        <!-- <button type="button" id="Filter_ID" class="formAction" onclick="loadProducts('name', 'id', 'table')">ID:</button> -->
+                        <!-- <span>Note: use % as a wild card for your searches.</span> -->
+                        <Label for="vstID">ID:</Label><br>
                         <input type="text" id="vstID" placeholder="ID">
                     </div>
                 
                     <div>
-                        <button type="button" id="Filter_Name" class="formAction" onclick="loadProducts('name', 'name', 'grid')">Name:</button><br/>
+                        <!-- <button type="button" id="Filter_Name" class="formAction" onclick="loadProducts('name', 'name', 'table')">Name:</button><br/> -->
+                        <Label for="name">Name:</Label><br>
                         <input type="text" id="name" placeholder="VST Name" required>
                     </div>
                 
                     <div>
-                        <button type="button" id="Filter_Folder" class="formAction" onclick="loadProducts('name', 'folder', 'grid')">Folder:</button><br/>
+                        <!-- <button type="button" id="Filter_Folder" class="formAction" onclick="loadProducts('name', 'folder', 'table')">Folder:</button><br/> -->
+                        <Label for="folder">Folder:</Label><br>
                         <input type="text" id="folder" placeholder="HISE Project folder" required>
                     </div>
                 
@@ -50,26 +53,28 @@
                         <input type="text" id="vstversion" placeholder="VST Version #"/>
                     </div>    
                     <div>
-                        <button type="button" id="Filter_PluginCode" class="formAction" onclick="loadProducts('name', 'plugincode', 'grid')">Plugin Code:</button><br/>
+                        <!-- <button type="button" id="Filter_PluginCode" class="formAction" onclick="loadProducts('name', 'plugincode', 'table')">Plugin Code:</button><br/> -->
+                        <Label for="plugincode">Plugin Code:</Label><br>
                         <input type="text" id="plugincode" placeholder="Plugin Code"/>
                     </div>
                 
                     <div>
-                        <button type="button" id="Filter_Type" class="formAction" onclick="loadProducts('name', 'type', 'grid')">Type:</button>
-                    
+                        <!-- <button type="button" id="Filter_Type" class="formAction" onclick="loadProducts('name', 'type', 'table')">Type:</button> -->
+                        <Label for="type">Type:</Label>
                         <select name="type" id="type" form="vstpluginsForm" required>        
                             <option value="Instrument">Instrument</option>
                             <option value="FX Plugin">FX Plugin</option>
                         </select>
                     </div>
                     <div>
-                        <button type="button" id="Filter_Standalone" class="formAction" onclick="loadProducts('name', 'standalone', 'grid')">Standalone:</button>
+                        <!-- <button type="button" id="Filter_Standalone" class="formAction" onclick="loadProducts('name', 'standalone', 'table')">Standalone:</button> -->
+                        <Label for="standalone">Standalone:</Label> 
                         <input type="checkbox" id="standalone" name="standalone">
                     </div>
                 
                     <div>
-                        <button type="button" id="Filter_Category" class="formAction" onclick="loadProducts('name', 'category', 'grid')">Category:</button>
-                    
+                        <!-- <button type="button" id="Filter_Category" class="formAction" onclick="loadProducts('name', 'category', 'table')">Category:</button> -->
+                        <Label for="category">Category:</Label>
                         <select name="category" id="category" form="vstpluginsForm" required>        
                             <option value="Sampler">Sampler</option>
                             <option value="Synth">Synth</option>
@@ -220,11 +225,11 @@
         <div class="layout">            
             <input type="search" id="srchTerm" placeholder="Search Database">
             <i class="ph-bold ph-magnifying-glass icons" onclick="searchDB()"></i>
-            <i id="tableIcon" class="ph-bold ph-list" onclick="loadProducts('name','','table')"></i>
-            <i id="gridIcon" class="ph-bold ph-squares-four" onclick="loadProducts('name','','grid')"></i>
+            <i id="tableIcon" class="ph-bold ph-list" onclick="loadProducts('name','table')"></i>
+            <i id="gridIcon" class="ph-bold ph-squares-four" onclick="loadProducts('name','grid')"></i>
             <button type="button" id="SearchBtn" class="formAction" onclick="searchDB()">Search</button> 
-            <button type="button" id="loadTable" class="formAction" onclick="loadProducts('name','','table')">Table</button>
-            <button type="button" id="loadGrid" class="formAction" onclick="loadProducts('name','','grid')">Grid</button>
+            <button type="button" id="loadTable" class="formAction" onclick="loadProducts('name','table')">Table</button>
+            <button type="button" id="loadGrid" class="formAction" onclick="loadProducts('name','grid')">Grid</button>
         </div>
     </div>
     <hr>
@@ -255,16 +260,16 @@
         <thead id="vstpluginsTableHeader" class="tHeader">
             <tr>
                 <th>ID</th>
-                <th id="thName" onclick="loadProducts('name','','table','both')" class="sortable">
+                <th id="thName" onclick="loadProducts('name','table','both')" class="sortable">
                 Name: <i id="iconName" class="ph ph-caret-up"></i><br>                
                 </th>                                    
-                <th id="thType" onclick="loadProducts('type','','table','both')" class="sortable">
+                <th id="thType" onclick="loadProducts('type','table','both')" class="sortable">
                 Type: <i id="iconType" class="ph ph-caret-up"></i>
                 </th>
-                <th id="thCat" onclick="loadProducts('category','','table','both')" class="sortable">
+                <th id="thCat" onclick="loadProducts('category','table','both')" class="sortable">
                 Category: <i id="iconCat" class="ph ph-caret-up"></i>
                 </th>                                    
-                <th id="thFolder" onclick="loadProducts('folder','','table','both')" class="sortable">
+                <th id="thFolder" onclick="loadProducts('folder','table','both')" class="sortable">
                 Folder: <i id="iconFolder" class="ph ph-caret-up"></i>
                 </th>                                     
                 <th>Description</th>

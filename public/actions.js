@@ -2,6 +2,7 @@ const form = document.getElementById('vstpluginsForm');
 const ulform = document.getElementById('fileUploadForm');
 const TableLayout = document.getElementById('TableLayout');
 const tableBody = document.getElementById('vstpluginsTableBody');
+const rows = document.querySelectorAll('tbody > tr');       
 const srchResults = document.getElementById('searchTable');
 // const tableHeader = document.getElementById('vstpluginsTableHeader');
 const gridLayout = document.getElementById('GridLayout');
@@ -33,7 +34,7 @@ let displayName = "";
 showMngtIcons();
 
 // Fetch and display products
-async function loadProducts(orderBy, filterfield, layout, sortDir) {
+async function loadProducts(orderBy, layout, sortDir) {
     // tableBody.innerHTML = '';      
     gridLayout.innerHTML = ''; 
 
@@ -54,44 +55,39 @@ async function loadProducts(orderBy, filterfield, layout, sortDir) {
         sortDirection = 'ASC'
     }    
 
-    if (filterfield === undefined || filterfield === '') {
-        url = `/api/vstplugins`; // ?orderBy=${orderBy}&sd=${sortDirection}
-    } else {
-        if (filterfield === 'id') //database column id does not match html id
-            filtervalue = document.getElementById('vstID').value;
-        else if (filterfield === 'standalone') 
-            filtervalue = document.getElementById(filterfield).checked ? '1' : '0';
-        else
-            filtervalue = document.getElementById(filterfield).value;
+    // if (filterfield === undefined || filterfield === '') {
+    //     url = `/api/vstplugins`; // ?orderBy=${orderBy}&sd=${sortDirection}
+    // } else {
+    //     if (filterfield === 'id') //database column id does not match html id
+    //         filtervalue = document.getElementById('vstID').value;
+    //     else if (filterfield === 'standalone') 
+    //         filtervalue = document.getElementById(filterfield).checked ? '1' : '0';
+    //     else
+    //         filtervalue = document.getElementById(filterfield).value;
         
-        url = `/api/vstplugins?filterfield=${filterfield}&filtervalue=${filtervalue}`;
-    }      
-    
+    //     url = `/api/vstplugins?filterfield=${filterfield}&filtervalue=${filtervalue}`;
+    // }      
+
+    url = `/api/vstplugins`;
+
     let div = document.createElement('div'); 
     div.setAttribute('class', 'GridLayout');   
 
     const response = await fetch(url);
     const result = await response.json();        
     
-    n = result.data.length;     
-    let x = 0;
+    n = result.data.length;         
    
     sortData(result.data, sortDirection, orderBy);   
-        
-    // const rows = document.querySelectorAll('tbody > tr');
     
+    await loadTable2(result.data);              
     
     result.data.forEach(vstplugins => { 
         
         if (layout === 'table'){
             
-            TableLayout.style.display = "contents";            
-            // TableLayout.style.visibility = "visible";
+            TableLayout.style.display = "contents";                        
             gridLayout.style.visibility = "hidden";           
-            
-            loadTable2(vstplugins, x);              
-
-            x++;                                             
 
         } else if (layout === 'grid') { 
 
@@ -562,39 +558,63 @@ function sortData(dataArray, direction, field) {
     
 }
 
-async function loadTable2(vstplugins, x) {
+async function loadTable2(data) {
 
-    displayName = vstplugins.name.replace("_", " ").replace("-"," "); 
+    let x = 0;
     
-    const rows = document.querySelectorAll('tbody > tr');                       
-    const cells = Array.from(rows[x].children);        
- 
-    cells[0].innerText = vstplugins.id;
-    // cells[0].classList.remove('hide-cell');
-    cells[1].innerHTML = `<span class="tblTitle" onclick="loadROForm(${vstplugins.id})">${displayName}</span>` ;    
-    cells[2].innerText = vstplugins.type;
-    cells[3].innerText = vstplugins.category;
-    cells[4].innerText = vstplugins.folder;
-    cells[5].innerText = vstplugins.description;
-    cells[6].innerHTML = `<img class="fit-picture" src="images/${vstplugins.name}.png" onclick="loadROForm(${vstplugins.id})" loaded="lazy"/>`;    
-    cells[7].innerHTML = `<div class="icons"><i class="ph-bold ph-download" onclick="installVST('${vstplugins.name}')"></i></div>`;    
+    // const rows = document.querySelectorAll('tbody > tr');       
     
-}
-
-function hideEmptyRows() {
-
-    const rows = document.querySelectorAll('tbody > tr');    
-
+    // Clear cells first
     rows.forEach(row => {
-        cells = Array.from(row.children);
-        if(cells[0].innerText === '') {
+        const cells = Array.from(row.children);   
+        cells.forEach(cell => {
+            cell.innerText = '';
+            // console.log('Clearing Cells');
+        });
+    });
+
+    // Populate cells
+    rows.forEach(row => {
+        const cells = Array.from(row.children);   
+
+        // console.log(x + ":" + (rows.length - (rows.length - data.length)));
+
+        if (x < (rows.length - (rows.length - data.length))) {
+            displayName = data[x].name.replace("_", " ").replace("-"," "); 
+            cells[0].innerText = data[x].id;
+            // cells[0].classList.remove('hide-cell');
+            cells[1].innerHTML = `<span class="tblTitle" onclick="loadROForm(${data[x].id})">${displayName}</span>` ;    
+            cells[2].innerText = data[x].type;
+            cells[3].innerText = data[x].category;
+            cells[4].innerText = data[x].folder;
+            cells[5].innerText = data[x].description;
+            cells[6].innerHTML = `<img class="fit-picture" src="images/${data[x].name}.png" onclick="loadROForm(${data[x].id})" loaded="lazy"/>`;    
+            cells[7].innerHTML = `<div class="icons"><i class="ph-bold ph-download" onclick="installVST('${data[x].name}')"></i></div>`;            
+        } else {
             cells.forEach(cell => {
                 cell.classList.add('hide-cell');                
             });
         }
-    });    
+        x++;
+    });
+    
     
 }
 
+// function hideEmptyRows() {
+
+//     const rows = document.querySelectorAll('tbody > tr');    
+
+//     rows.forEach(row => {
+//         cells = Array.from(row.children);
+//         if(cells[0].innerText === '') {
+//             cells.forEach(cell => {
+//                 cell.classList.add('hide-cell');                
+//             });
+//         }
+//     });    
+    
+// }
+
 // Initial load of page view
-loadProducts('name','','grid');
+loadProducts('name','','table');

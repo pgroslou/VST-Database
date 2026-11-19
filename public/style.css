@@ -6,6 +6,10 @@ body {
     padding: 10px; 
 }
 
+html:has(dialog[open]:modal) {
+  overflow: hidden;
+}
+
 #helpIcon {
     color: whitesmoke;
 }

@@ -4,7 +4,6 @@ const TableLayout = document.getElementById('TableLayout');
 const tableBody = document.getElementById('vstpluginsTableBody');
 const rows = document.querySelectorAll('tbody > tr');       
 const srchResults = document.getElementById('searchTable');
-// const tableHeader = document.getElementById('vstpluginsTableHeader');
 const gridLayout = document.getElementById('GridLayout');
 const saveVst = document.getElementById('SaveVST'); 
 
@@ -35,13 +34,11 @@ showMngtIcons();
 
 // Fetch and display products
 async function loadProducts(orderBy, filterfield, layout, sortDir) {
-    // tableBody.innerHTML = '';      
+    
     gridLayout.innerHTML = '';     
     
-    // let url = "";
     let filtervalue = "";   
-    let n = 0; 
-    let cell;
+    let n = 0;     
         
     if (sortDir === 'both') {
         if (sortDirection === 'ASC') {

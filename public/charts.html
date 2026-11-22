@@ -45,7 +45,7 @@
 
       loadData();
 
-      new Chart(ctx, {
+      const chart = new Chart(ctx, {
         type: "bar",
         data: {
           labels: vstLabels,
@@ -100,6 +100,8 @@
           },
         },
       });
+
+      chart.update("show");
     </script>
   </body>
 </html>

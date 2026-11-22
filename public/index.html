@@ -1,370 +1,684 @@
 <!-- public/index.html -->
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>VST Database</title>
-        <!-- Link to your separate CSS file -->
-    <link rel="stylesheet" href="style.css">  
+    <!-- Link to your separate CSS file -->
+    <link rel="stylesheet" href="style.css" />
     <script defer src="actions.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2"></script>  
-</head>
-<body>    
+    <script src="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2"></script>
+  </head>
+  <body>
     <div class="title">
-        <div>
-            <p>Goobles VST3 Plugin Database</p>
-            <i id="helpIcon" class="ph-bold ph-info icons" onclick="showHelp()"></i>
-            <button id="loginBtn" class="formAction loginBtn" onclick="showLogin()">Login</button>
-            <button id="logoutBtn" class="formAction loginBtn-hidden" onclick="showLogout()">Logout</button>
-        </div>
-        <div class="ImgItem">
-            <img class="titleImg" src="images/plugiun.png">
-        </div>
+      <div>
+        <p>Goobles VST3 Plugin Database</p>
+        <i id="helpIcon" class="ph-bold ph-info icons" onclick="showHelp()"></i>
+        <button id="loginBtn" class="formAction loginBtn" onclick="showLogin()">
+          Login
+        </button>
+        <button
+          id="logoutBtn"
+          class="formAction loginBtn-hidden"
+          onclick="showLogout()"
+        >
+          Logout
+        </button>
+
+        <a href="./charts.html"
+          ><button class="formAction loginBtn">Charts</button></a
+        >
+      </div>
+      <div class="ImgItem">
+        <img class="titleImg" src="images/plugiun.png" />
+      </div>
     </div>
 
-    <hr>  
+    <hr />
     <div class="container">
-        <div id="EditForm" class="formDiv_off">
-            <!-- Form to add products -->
-            <form id="vstpluginsForm" method="post" enctype="multipart/form-data">
-                <div class="formdesign">
-                    <div>
-                        <!-- <button type="button" id="Filter_ID" class="formAction" onclick="loadProducts('name', 'id', 'table')">ID:</button> -->
-                        <!-- <span>Note: use % as a wild card for your searches.</span> -->
-                        <Label for="vstID">ID:</Label><br>
-                        <input type="text" id="vstID" placeholder="ID">
-                    </div>
-                
-                    <div>
-                        <!-- <button type="button" id="Filter_Name" class="formAction" onclick="loadProducts('name', 'name', 'table')">Name:</button><br/> -->
-                        <Label for="name">Name:</Label><br>
-                        <input type="text" id="name" placeholder="VST Name" required>
-                    </div>
-                
-                    <div>
-                        <!-- <button type="button" id="Filter_Folder" class="formAction" onclick="loadProducts('name', 'folder', 'table')">Folder:</button><br/> -->
-                        <Label for="folder">Folder:</Label><br>
-                        <input type="text" id="folder" placeholder="HISE Project folder" required>
-                    </div>
-                
-                    <div>
-                        <label for="vstversion" id>Version:</label><br/>
-                        <input type="text" id="vstversion" placeholder="VST Version #"/>
-                    </div>    
-                    <div>
-                        <!-- <button type="button" id="Filter_PluginCode" class="formAction" onclick="loadProducts('name', 'plugincode', 'table')">Plugin Code:</button><br/> -->
-                        <Label for="plugincode">Plugin Code:</Label><br>
-                        <input type="text" id="plugincode" placeholder="Plugin Code"/>
-                    </div>
-                
-                    <div>
-                        <!-- <button type="button" id="Filter_Type" class="formAction" onclick="loadProducts('name', 'type', 'table')">Type:</button> -->
-                        <Label for="type">Type:</Label>
-                        <select name="type" id="type" form="vstpluginsForm" required>        
-                            <option value="Instrument">Instrument</option>
-                            <option value="FX Plugin">FX Plugin</option>
-                        </select>
-                    </div>
-                    <div>
-                        <!-- <button type="button" id="Filter_Standalone" class="formAction" onclick="loadProducts('name', 'standalone', 'table')">Standalone:</button> -->
-                        <Label for="standalone">Standalone:</Label> 
-                        <input type="checkbox" id="standalone" name="standalone">
-                    </div>
-                
-                    <div>
-                        <!-- <button type="button" id="Filter_Category" class="formAction" onclick="loadProducts('name', 'category', 'table')">Category:</button> -->
-                        <Label for="category">Category:</Label>
-                        <select name="category" id="category" form="vstpluginsForm" required>        
-                            <option value="Sampler">Sampler</option>
-                            <option value="Synth">Synth</option>
-                            <option value="Overdrive">Overdrive</option>
-                            <option value="Distortion">Distortion</option>
-                            <option value="Fuzz">Fuzz</option>
-                            <option value="EQ">EQ</option>
-                            <option value="Dynamics">Dynamics</option>
-                            <option value="Reverb">Reverb</option>
-                            <option value="Delay">Delay</option>
-                        </select>
-                    </div>
-                    
-                    <div class="form-footer">
-                        <label for="description">Description:</label><br/>
-                        <textarea id="description" placeholder="Description" rows="4" cols="50"></textarea>
-                        <br/><br/>                   
-                        <button type="submit" id="AddVST" form="vstpluginsForm" class="formAction">Add VST</button>
-                        <button type="button" id="SaveVST" class="formAction">Save VST</button>
-                        <button type="button" id="clearForm" class="formAction" onclick="cleartheForm()">Clear Form</button>                         
-                    </div>
-                </div>                 
-            </form>
-        </div>
-        <div id="ROForm" class="RO-Form">            
+      <div id="EditForm" class="formDiv_off">
+        <!-- Form to add products -->
+        <form id="vstpluginsForm" method="post" enctype="multipart/form-data">
+          <div class="formdesign">
             <div>
-                <span class="RO-Label">ID: </span><br/>
-                <span class="RO-Field" id="RO-ID"> </span>
+              <!-- <button type="button" id="Filter_ID" class="formAction" onclick="loadProducts('name', 'id', 'table')">ID:</button> -->
+              <!-- <span>Note: use % as a wild card for your searches.</span> -->
+              <label for="vstID">ID:</label><br />
+              <input type="text" id="vstID" placeholder="ID" />
             </div>
-            <div>
-                <span class="RO-Label">Name: </span><br/>
-                <span class="RO-Field" id="RO-Name"> </span>
-            </div>
-            <div>
-                <span class="RO-Label">Folder: </span><br/>
-                <span class="RO-Field" id="RO-Folder"> </span>
-            </div>
-            <div>
-                <span class="RO-Label">Version: </span><br/>
-                <span class="RO-Field" id="RO-Version"></span>
-            </div>
-            <div>
-                <span class="RO-Label">Plugin Code: </span><br/>
-                <span class="RO-Field" id="RO-Plugincode"></span>
-            </div>
-            <div>
-                <span class="RO-Label">Type: </span><br/>
-                <span class="RO-Field" id="RO-Type"></span>
-            </div>
-            <div>
-                <span class="RO-Label">Standalone: </span><br/>
-                <span class="RO-Field" id="RO-Standalone"></span>
-            </div>
-            <div>
-                <span class="RO-Label">Category: </span><br/>
-                <span class="RO-Field" id="RO-Category"></span>
-            </div>
-             <div>
-                <span class="RO-Label">Description: </span><br/>
-                <span class="RO-Field" id="RO-Description"></span>
-            </div>
-            <div>                
-                <i id="installIcon" class="ph-bold ph-download icons"></i>
-                <i id="btnEdit" class="ph-bold ph-pencil-simple icons-hidden"></i>
-                <i id="deleteIcon" class="ph-bold ph-trash icons-hidden" ></i>
-                <i id="plusIcon" class="ph-bold ph-file-plus icons-hidden" onclick="switchForms(true, true)" ></i>
-                
-            </div>
-            <dialog class="modal" id="helpModal">                 
-                <span><b>Help...</b></span>
-                <ul>
-                    <li>To View the details of the VST click on the <b>Screenshot</b> or the <b>Name</b> in the list below.</li>                    
-                    <li>To Download the VST click on the download icon <i class="ph-bold ph-download icons"></i> and follow the prompt. 
-                        <br><br>In the dialog box:</li>
-                    <ul>
-                        <li>Click on the VST button to download the VST version</li>
-                        <li>Click on the SA button to download the Standalone version</li>
-                    </ul>                
-                    <li>To Search the database enter a search term in the field then click on the <i class="ph-bold ph-magnifying-glass icons"></i>. 
-                        <br>To see the details of the VST click on the Name.</li>    
-                    <li>Click on the Table icon <i class="ph-bold ph-list icons"></i>to view the list in a table format.</li>
-                    <li>Click on the Grid icon <i class="ph-bold ph-squares-four icons"></i>to view the list in a grid format.</li>
-                </ul>
-                <button id="btnClose" class="formAction">Close</button>                            
-            </dialog>
-            <dialog class="modal" id="loginModal">
-                <h2>Login Form</h2>                
-                <span id="errMsg"></span>
-                <br><br>
-                <form id="loginForm">
-                    <label for="uname">Username: </label><br>
-                    <input type="text" id="uname" required>
-                    <br><br>
-                    <label for="pword">Password: </label><br>
-                    <input type="password" id="pword" required>
-                    <br><br>
-                </form>
-                
-                <button id="btnLoginSubmit" type="button" class="formAction">Submit</button>
-                <button id="btnLoginClose" type="button" class="formAction">Close</button> 
-            </dialog>
-            <dialog class="modal" id="delModal"> 
-                <img class="dialogImg" src="images\\Exclamation.png"/>
-                <span><b>Delete Record</b></span><br><br>
-                <span id="delMsg"></span><br><br>
-                <button id="btnDelYes" class="formAction">Yes</button>
-                <button id="btnDelNo" class="formAction">No</button>                            
-            </dialog>
 
-            <dialog class="modal" id="instModal">
-                <img class="dialogImg" src="images\\Exclamation.png" />
-                <span><b>Install VST</b></span>
-                <p>Are you sure you want to install: <span id="VSTName"></span></p>
-            
-                <a id="instVST" href=""><button id="btnInstYes" class="formAction">VST</button></a>
-                <a id="instSA" href=""><button id="btnInstSA" class="formAction">SA</button></a>
-                <button id="btnInstNo" class="formAction">No</button>
-            </dialog>
+            <div>
+              <!-- <button type="button" id="Filter_Name" class="formAction" onclick="loadProducts('name', 'name', 'table')">Name:</button><br/> -->
+              <label for="name">Name:</label><br />
+              <input type="text" id="name" placeholder="VST Name" required />
+            </div>
 
-        </div>
+            <div>
+              <!-- <button type="button" id="Filter_Folder" class="formAction" onclick="loadProducts('name', 'folder', 'table')">Folder:</button><br/> -->
+              <label for="folder">Folder:</label><br />
+              <input
+                type="text"
+                id="folder"
+                placeholder="HISE Project folder"
+                required
+              />
+            </div>
 
+            <div>
+              <label for="vstversion" id>Version:</label><br />
+              <input type="text" id="vstversion" placeholder="VST Version #" />
+            </div>
+            <div>
+              <!-- <button type="button" id="Filter_PluginCode" class="formAction" onclick="loadProducts('name', 'plugincode', 'table')">Plugin Code:</button><br/> -->
+              <label for="plugincode">Plugin Code:</label><br />
+              <input type="text" id="plugincode" placeholder="Plugin Code" />
+            </div>
+
+            <div>
+              <!-- <button type="button" id="Filter_Type" class="formAction" onclick="loadProducts('name', 'type', 'table')">Type:</button> -->
+              <label for="type">Type:</label>
+              <select name="type" id="type" form="vstpluginsForm" required>
+                <option value="Instrument">Instrument</option>
+                <option value="FX Plugin">FX Plugin</option>
+              </select>
+            </div>
+            <div>
+              <!-- <button type="button" id="Filter_Standalone" class="formAction" onclick="loadProducts('name', 'standalone', 'table')">Standalone:</button> -->
+              <label for="standalone">Standalone:</label>
+              <input type="checkbox" id="standalone" name="standalone" />
+            </div>
+
+            <div>
+              <!-- <button type="button" id="Filter_Category" class="formAction" onclick="loadProducts('name', 'category', 'table')">Category:</button> -->
+              <label for="category">Category:</label>
+              <select
+                name="category"
+                id="category"
+                form="vstpluginsForm"
+                required
+              >
+                <option value="Sampler">Sampler</option>
+                <option value="Synth">Synth</option>
+                <option value="Overdrive">Overdrive</option>
+                <option value="Distortion">Distortion</option>
+                <option value="Fuzz">Fuzz</option>
+                <option value="EQ">EQ</option>
+                <option value="Dynamics">Dynamics</option>
+                <option value="Reverb">Reverb</option>
+                <option value="Delay">Delay</option>
+              </select>
+            </div>
+
+            <div class="form-footer">
+              <label for="description">Description:</label><br />
+              <textarea
+                id="description"
+                placeholder="Description"
+                rows="4"
+                cols="50"
+              ></textarea>
+              <br /><br />
+              <button
+                type="submit"
+                id="AddVST"
+                form="vstpluginsForm"
+                class="formAction"
+              >
+                Add VST
+              </button>
+              <button type="button" id="SaveVST" class="formAction">
+                Save VST
+              </button>
+              <button
+                type="button"
+                id="clearForm"
+                class="formAction"
+                onclick="cleartheForm()"
+              >
+                Clear Form
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+      <div id="ROForm" class="RO-Form">
         <div>
-            <span class="RO-Label">Screenshot:</span><br/>
-            <img id="form-picture" class="form-picture" 
-            src=""
-            alt=""/>
+          <span class="RO-Label">ID: </span><br />
+          <span class="RO-Field" id="RO-ID"> </span>
         </div>
         <div>
-            <br/>
-            <form id="fileUploadForm" action="/api/vstplugins/plugins" class="fileUpload-hidden" method="post" enctype="multipart/form-data">                 
-                <fieldset>
-                    <legend>Select File(s) to Upload</legend>                    
-                    <input type="radio" id="vstfile" name="fileupload" value="plugins"> 
-                    <label class="uploadfiletype" for="vstfile">VST / Standalone</label> 
-                    <input type="radio" id="imgfile" name="fileupload" value="images"> 
-                    <label class="uploadfiletype" for="imgfile">Image</label> <br>
-                    <input type="file" id="file" accept=".vst3,.exe,.png,.jpg" name="files" multiple/>                    
-                    <button type="submit" class="formAction" id="uploadBtn">Upload</button>                 
-                </fieldset>
-            </form>            
+          <span class="RO-Label">Name: </span><br />
+          <span class="RO-Field" id="RO-Name"> </span>
         </div>
+        <div>
+          <span class="RO-Label">Folder: </span><br />
+          <span class="RO-Field" id="RO-Folder"> </span>
+        </div>
+        <div>
+          <span class="RO-Label">Version: </span><br />
+          <span class="RO-Field" id="RO-Version"></span>
+        </div>
+        <div>
+          <span class="RO-Label">Plugin Code: </span><br />
+          <span class="RO-Field" id="RO-Plugincode"></span>
+        </div>
+        <div>
+          <span class="RO-Label">Type: </span><br />
+          <span class="RO-Field" id="RO-Type"></span>
+        </div>
+        <div>
+          <span class="RO-Label">Standalone: </span><br />
+          <span class="RO-Field" id="RO-Standalone"></span>
+        </div>
+        <div>
+          <span class="RO-Label">Category: </span><br />
+          <span class="RO-Field" id="RO-Category"></span>
+        </div>
+        <div>
+          <span class="RO-Label">Description: </span><br />
+          <span class="RO-Field" id="RO-Description"></span>
+        </div>
+        <div>
+          <i id="installIcon" class="ph-bold ph-download icons"></i>
+          <i id="btnEdit" class="ph-bold ph-pencil-simple icons-hidden"></i>
+          <i id="deleteIcon" class="ph-bold ph-trash icons-hidden"></i>
+          <i
+            id="plusIcon"
+            class="ph-bold ph-file-plus icons-hidden"
+            onclick="switchForms(true, true)"
+          ></i>
+        </div>
+        <dialog class="modal" id="helpModal">
+          <span><b>Help...</b></span>
+          <ul>
+            <li>
+              To View the details of the VST click on the <b>Screenshot</b> or
+              the <b>Name</b> in the list below.
+            </li>
+            <li>
+              To Download the VST click on the download icon
+              <i class="ph-bold ph-download icons"></i> and follow the prompt.
+              <br /><br />In the dialog box:
+            </li>
+            <ul>
+              <li>Click on the VST button to download the VST version</li>
+              <li>Click on the SA button to download the Standalone version</li>
+            </ul>
+            <li>
+              To Search the database enter a search term in the field then click
+              on the <i class="ph-bold ph-magnifying-glass icons"></i>. <br />To
+              see the details of the VST click on the Name.
+            </li>
+            <li>
+              Click on the Table icon <i class="ph-bold ph-list icons"></i>to
+              view the list in a table format.
+            </li>
+            <li>
+              Click on the Grid icon
+              <i class="ph-bold ph-squares-four icons"></i>to view the list in a
+              grid format.
+            </li>
+          </ul>
+          <button id="btnClose" class="formAction">Close</button>
+        </dialog>
+        <dialog class="modal" id="loginModal">
+          <h2>Login Form</h2>
+          <span id="errMsg"></span>
+          <br /><br />
+          <form id="loginForm">
+            <label for="uname">Username: </label><br />
+            <input type="text" id="uname" required />
+            <br /><br />
+            <label for="pword">Password: </label><br />
+            <input type="password" id="pword" required />
+            <br /><br />
+          </form>
+
+          <button id="btnLoginSubmit" type="button" class="formAction">
+            Submit
+          </button>
+          <button id="btnLoginClose" type="button" class="formAction">
+            Close
+          </button>
+        </dialog>
+        <dialog class="modal" id="delModal">
+          <img class="dialogImg" src="images\\Exclamation.png" />
+          <span><b>Delete Record</b></span
+          ><br /><br />
+          <span id="delMsg"></span><br /><br />
+          <button id="btnDelYes" class="formAction">Yes</button>
+          <button id="btnDelNo" class="formAction">No</button>
+        </dialog>
+
+        <dialog class="modal" id="instModal">
+          <img class="dialogImg" src="images\\Exclamation.png" />
+          <span><b>Install VST</b></span>
+          <p>Are you sure you want to install: <span id="VSTName"></span></p>
+
+          <a id="instVST" href=""
+            ><button id="btnInstYes" class="formAction">VST</button></a
+          >
+          <a id="instSA" href=""
+            ><button id="btnInstSA" class="formAction">SA</button></a
+          >
+          <button id="btnInstNo" class="formAction">No</button>
+        </dialog>
+      </div>
+
+      <div>
+        <span class="RO-Label">Screenshot:</span><br />
+        <img id="form-picture" class="form-picture" src="" alt="" />
+      </div>
+      <div>
+        <br />
+        <form
+          id="fileUploadForm"
+          action="/api/vstplugins/plugins"
+          class="fileUpload-hidden"
+          method="post"
+          enctype="multipart/form-data"
+        >
+          <fieldset>
+            <legend>Select File(s) to Upload</legend>
+            <input
+              type="radio"
+              id="vstfile"
+              name="fileupload"
+              value="plugins"
+            />
+            <label class="uploadfiletype" for="vstfile">VST / Standalone</label>
+            <input type="radio" id="imgfile" name="fileupload" value="images" />
+            <label class="uploadfiletype" for="imgfile">Image</label> <br />
+            <input
+              type="file"
+              id="file"
+              accept=".vst3,.exe,.png,.jpg"
+              name="files"
+              multiple
+            />
+            <button type="submit" class="formAction" id="uploadBtn">
+              Upload
+            </button>
+          </fieldset>
+        </form>
+      </div>
     </div>
     <div class="midContainer">
-        <div class="msg">
-            <span id="ActionMsg"></span>        
-            <span id="LoadMsg"></span>
-        </div>
-        <div class="layout">            
-            <input type="search" id="srchTerm" placeholder="Search Database">
-            <i class="ph-bold ph-magnifying-glass icons" onclick="searchDB()"></i>
-            <i id="tableIcon" class="ph-bold ph-list" onclick="loadProducts('name','','table')"></i>
-            <i id="gridIcon" class="ph-bold ph-squares-four" onclick="loadProducts('name','','grid')"></i>
-            <button type="button" id="SearchBtn" class="formAction" onclick="searchDB()">Search</button> 
-            <button type="button" id="loadTable" class="formAction" onclick="loadProducts('name','','table')">Table</button>
-            <button type="button" id="loadGrid" class="formAction" onclick="loadProducts('name','','grid')">Grid</button>
-        </div>
+      <div class="msg">
+        <span id="ActionMsg"></span>
+        <span id="LoadMsg"></span>
+      </div>
+      <div class="layout">
+        <input type="search" id="srchTerm" placeholder="Search Database" />
+        <i class="ph-bold ph-magnifying-glass icons" onclick="searchDB()"></i>
+        <i
+          id="tableIcon"
+          class="ph-bold ph-list"
+          onclick="loadProducts('name', '', 'table')"
+        ></i>
+        <i
+          id="gridIcon"
+          class="ph-bold ph-squares-four"
+          onclick="loadProducts('name', '', 'grid')"
+        ></i>
+        <button
+          type="button"
+          id="SearchBtn"
+          class="formAction"
+          onclick="searchDB()"
+        >
+          Search
+        </button>
+        <button
+          type="button"
+          id="loadTable"
+          class="formAction"
+          onclick="loadProducts('name', '', 'table')"
+        >
+          Table
+        </button>
+        <button
+          type="button"
+          id="loadGrid"
+          class="formAction"
+          onclick="loadProducts('name', '', 'grid')"
+        >
+          Grid
+        </button>
+      </div>
     </div>
-    <hr>
+    <hr />
     <dialog id="searchModal">
-        <h3>Search</h3>
-        <span class="SearchText">Click on the name to view details.</span>
-        <span id="SearchResultsNum"></span>
-        <br>
-        <table>
-            <thead class="tHeader">
-                <tr>
-                    <th>Name</th>
-                    <th>Type</th>
-                    <th>Category</th>
-                    <th>Folder</th>
-                </tr>
-            </thead>
-            <tbody id="searchTable">
-                <!-- Search Results go here-->
-            </tbody>
-        </table>
-        <br>
-        <button id="srchBtnClose" class="formAction">Close</button>
-    </dialog>
-    
-    <!-- Table to show inventory -->     
-    <table id="TableLayout">
-        <thead id="vstpluginsTableHeader" class="tHeader">
-            <tr>
-                <th>ID</th>
-                <th id="thName" onclick="loadProducts('name','','table','both')" class="sortable">
-                Name: <i id="iconName" class="ph ph-caret-up"></i><br>                
-                </th>                                    
-                <th id="thType" onclick="loadProducts('type','','table','both')" class="sortable">
-                Type: <i id="iconType" class="ph ph-caret-up"></i>
-                </th>
-                <th id="thCat" onclick="loadProducts('category','','table','both')" class="sortable">
-                Category: <i id="iconCat" class="ph ph-caret-up"></i>
-                </th>                                    
-                <th id="thFolder" onclick="loadProducts('folder','','table','both')" class="sortable">
-                Folder: <i id="iconFolder" class="ph ph-caret-up"></i>
-                </th>                                     
-                <th>Description</th>
-                <th>Screenshot</th>
-                <th>Actions</th>
-            </tr>
-        </thead> 
-        <tbody id="vstpluginsTableBody">
-             <!-- Dynamic content goes here  -->
-            <tr>
-                <td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
-            </tr>
-            <tr>
-                <td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
-            </tr>
-            <tr>
-                <td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
-            </tr>
-            <tr>
-                <td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
-            </tr>
-            <tr>
-                <td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
-            </tr>
-            <tr>
-                <td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
-            </tr>
-            <tr>
-                <td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
-            </tr>
-            <tr>
-                <td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
-            </tr>
-             <tr>
-                <td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
-            </tr>
-             <tr>
-                <td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
-            </tr>
-            <tr>
-                <td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
-            </tr>
-            <tr>
-                <td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
-            </tr>
-            <tr>
-                <td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
-            </tr>
-            <tr>
-                <td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
-            </tr>
-            <tr>
-                <td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
-            </tr>
-            <tr>
-                <td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
-            </tr>
-            <tr>
-                <td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
-            </tr>
-            <tr>
-                <td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
-            </tr>
-             <tr>
-                <td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
-            </tr>
-             <tr>
-                <td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
-            </tr>
-            <tr>
-                <td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
-            </tr>
-            <tr>
-                <td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
-            </tr>
-            <tr>
-                <td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
-            </tr>
-            <tr>
-                <td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
-            </tr>
-            <tr>
-                <td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
-            </tr>
-            <tr>
-                <td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
-            </tr>
+      <h3>Search</h3>
+      <span class="SearchText">Click on the name to view details.</span>
+      <span id="SearchResultsNum"></span>
+      <br />
+      <table>
+        <thead class="tHeader">
+          <tr>
+            <th>Name</th>
+            <th>Type</th>
+            <th>Category</th>
+            <th>Folder</th>
+          </tr>
+        </thead>
+        <tbody id="searchTable">
+          <!-- Search Results go here-->
         </tbody>
+      </table>
+      <br />
+      <button id="srchBtnClose" class="formAction">Close</button>
+    </dialog>
+
+    <!-- Table to show inventory -->
+    <table id="TableLayout">
+      <thead id="vstpluginsTableHeader" class="tHeader">
+        <tr>
+          <th>ID</th>
+          <th
+            id="thName"
+            onclick="loadProducts('name', '', 'table', 'both')"
+            class="sortable"
+          >
+            Name: <i id="iconName" class="ph ph-caret-up"></i><br />
+          </th>
+          <th
+            id="thType"
+            onclick="loadProducts('type', '', 'table', 'both')"
+            class="sortable"
+          >
+            Type: <i id="iconType" class="ph ph-caret-up"></i>
+          </th>
+          <th
+            id="thCat"
+            onclick="loadProducts('category', '', 'table', 'both')"
+            class="sortable"
+          >
+            Category: <i id="iconCat" class="ph ph-caret-up"></i>
+          </th>
+          <th
+            id="thFolder"
+            onclick="loadProducts('folder', '', 'table', 'both')"
+            class="sortable"
+          >
+            Folder: <i id="iconFolder" class="ph ph-caret-up"></i>
+          </th>
+          <th>Description</th>
+          <th>Screenshot</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="vstpluginsTableBody">
+        <!-- Dynamic content goes here  -->
+        <tr>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+        </tr>
+        <tr>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+        </tr>
+        <tr>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+        </tr>
+        <tr>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+        </tr>
+        <tr>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+        </tr>
+        <tr>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+        </tr>
+        <tr>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+        </tr>
+        <tr>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+        </tr>
+        <tr>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+        </tr>
+        <tr>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+        </tr>
+        <tr>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+        </tr>
+        <tr>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+        </tr>
+        <tr>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+        </tr>
+        <tr>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+        </tr>
+        <tr>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+        </tr>
+        <tr>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+        </tr>
+        <tr>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+        </tr>
+        <tr>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+        </tr>
+        <tr>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+        </tr>
+        <tr>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+        </tr>
+        <tr>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+        </tr>
+        <tr>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+        </tr>
+        <tr>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+        </tr>
+        <tr>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+        </tr>
+        <tr>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+        </tr>
+        <tr>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+        </tr>
+      </tbody>
     </table>
 
     <div id="GridLayout" class="GridLayout">
-        <!-- Dynamic content goes here  -->
+      <!-- Dynamic content goes here  -->
     </div>
-    
-    <a href="#">Back to Top</a>    
-    <hr>    
-</body>
+
+    <a href="#">Back to Top</a>
+    <hr />
+  </body>
 </html>

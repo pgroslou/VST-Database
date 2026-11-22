@@ -1,43 +1,105 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Chart Test</title>
+    <link rel="stylesheet" href="style.css" />
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-</head>
-<body>
-    <h1>This is my first Chart!</h1>
+  </head>
+  <body>
+    <div class="title">
+      <div>
+        <p>Goobles VST3 Plugin Database</p>
+        <h3># of Downloads for each VST</h3>
+        <br />
+        <i id="helpIcon" class="ph-bold ph-info icons" onclick="showHelp()"></i>
+        <a href="./index.html">Home</a>
+      </div>
+      <div class="ImgItem">
+        <img class="titleImg" src="images/plugiun.png" />
+      </div>
+    </div>
     <div>
-        <canvas id="myChart"></canvas>
+      <canvas id="myChart"></canvas>
     </div>
 
     <script>
-        const ctx = document.getElementById('myChart');
-        const label = ['Red', 'Blue', 'Yellow', 'Green', 'Purple', 'Orange', 'Pink'];
-        const data = [12, 19, 3, 5, 2, 13, 24];
+      const ctx = document.getElementById("myChart");
+      const vstLabels = [];
+      const vstData = [];
+      const url = "/VSTDownloads";
 
-        new Chart(ctx, {
-            type: 'bar',
-            data: {
-                labels: label,
-                datasets: [{
-                    label: '# of Downloads',
-                    data: data,
-                    borderWidth: 1,
-                    backgroundColor: 'rgb(255, 99, 132)'
-                }]
-            },
-            options: {
-                indexAxis: 'y',
-                responsive: true,
-            scales: {
-                y: {
-                beginAtZero: true
-                }
-            }
-            }
+      async function loadData() {
+        const response = await fetch(url);
+        const result = await response.json();
+
+        result.data.forEach((element) => {
+          vstLabels.push(element.name);
+          vstData.push(element.Downloads);
         });
-</script>
-</body>
+
+        // console.log(vstLabels);
+        // console.log(vstData);
+      }
+
+      loadData();
+
+      new Chart(ctx, {
+        type: "bar",
+        data: {
+          labels: vstLabels,
+          datasets: [
+            {
+              label: "# of Downloads",
+              data: vstData,
+              borderWidth: 2,
+              borderRadius: 7,
+              backgroundColor: "rgb(132, 99, 255)",
+            },
+          ],
+        },
+        options: {
+          indexAxis: "y",
+          responsive: true,
+          scales: {
+            y: {
+              ticks: {
+                color: "#333",
+                font: {
+                  family: "Arial",
+                  size: 14,
+                  weight: "bold", // 'normal', 'bold', 600, etc.
+                  style: "italic",
+                },
+              },
+            },
+            x: {
+              beginAtZero: true,
+              ticks: {
+                color: "#333",
+                font: {
+                  family: "Arial",
+                  size: 14,
+                  weight: "bold", // 'normal', 'bold', 600, etc.
+                },
+              },
+            },
+          },
+          plugins: {
+            legend: {
+              display: true,
+              labels: {
+                color: "#333",
+                font: {
+                  size: 20,
+                  weight: "bold",
+                },
+              },
+            },
+          },
+        },
+      });
+    </script>
+  </body>
 </html>

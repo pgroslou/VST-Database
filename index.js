@@ -13,7 +13,7 @@ const PORT = 4000;
 app.use(express.json());
 app.use(express.static('public')); // Serves your HTML UI
 
-// GET: Retrieve all products
+// GET: Retrieve all VSTs
 app.get('/api/vstplugins', (req, res) => { 
     // const orderBy =  req.query.orderBy;
     const filterfield = req.query.filterfield;
@@ -28,6 +28,20 @@ app.get('/api/vstplugins', (req, res) => {
           sql = `SELECT * FROM vstplugins WHERE ${filterfield} LIKE '${filtervalue}'`;  //ORDER BY ${orderBy} ${sd}
      }
         
+    db.all(sql, [], (err, rows) => {
+        if (err) return res.status(500).json({ error: err.message });
+        res.json({ data: rows });
+    });
+});
+
+// GET VSTDownloads records
+app.get('/VSTDownloads', (req, res) => { 
+    
+    let sql = `SELECT VSTDownloads.VSTID, vstplugins.name, VSTDownloads.Downloads 
+    FROM vstplugins, VSTDownloads 
+    WHERE VSTDownloads.VSTID = vstplugins.id
+    ORDER BY vstplugins.name;`;
+            
     db.all(sql, [], (err, rows) => {
         if (err) return res.status(500).json({ error: err.message });
         res.json({ data: rows });
@@ -97,6 +111,30 @@ app.get('/api/vstplugins/:id', (req, res) => {
         res.json({ data: rows });           
     });
 });
+
+// PATCH: VSTDownloads
+app.patch('/VSTDownloads/:id', (req, res) => {
+  const { id } = req.params;    
+  const sql = `UPDATE VSTDownloads SET Downloads = COALESCE(Downloads, 0) + 1 WHERE VSTID = ?;`;        
+  
+  db.run(sql, id, function (err) {
+    if (err) {
+      console.log(err.message);
+      return res.status(500).json({ error: err.message });
+    }
+    res.status(200);
+  }); 
+});
+
+app.get('/VSTDownloads/:id', (req, res) => {     
+    const sql = `SELECT * FROM VSTDownloads WHERE id = ?`;                    
+
+    db.all(sql, req.params.id, (err, rows) => {
+        if (err) return res.status(500).json({ error: err.message });
+        res.json({ data: rows });           
+    });
+});
+
 
 // Login query...
 app.get('/login/:username/:pword', (req, res) => {     

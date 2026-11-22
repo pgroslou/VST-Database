@@ -23,7 +23,7 @@ const db = new sqlite3.Database('./products.db', (err) => {
             )
         `, (tableErr) => {
             if (tableErr) {
-                console.error('Error creating table:', tableErr.message);
+                console.error('Error creating vstplugins table:', tableErr.message);
             }
         });
 
@@ -35,9 +35,25 @@ const db = new sqlite3.Database('./products.db', (err) => {
             )
         `, (tableErr) => {
             if (tableErr) {
-                console.error('Error creating table:', tableErr.message);
+                console.error('Error creating vstdbaccounts table:', tableErr.message);
             }
         });
+
+        db.run(`
+            CREATE TABLE IF NOT EXISTS VSTDownloads (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                VSTID INTEGER NOT NULL,
+                Downloads INTEGER NOT NULL DEFAULT 0
+            )
+        `, (tableErr) => {
+            if (tableErr) {
+                console.error('Error creating VSTDownloads table:', tableErr.message);
+            }
+        });
+
+
+
+
     }
 });
 

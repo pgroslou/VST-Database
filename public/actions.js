@@ -192,7 +192,7 @@ async function loadROForm(id) {
     document.getElementById("form-picture").src = `images\\${vstname}.png`;
 
     document.getElementById("btnEdit").setAttribute("onclick", `loadForm(${id})`); 
-    document.getElementById("installIcon").setAttribute("onclick", `installVST('${vstName}')`);
+    document.getElementById("installIcon").setAttribute("onclick", `installVST('${vstName}',${id})`);
     document.getElementById("deleteIcon").setAttribute("onclick", `deleteProduct(${id})`);    
 
     switchForms(false, false);
@@ -340,7 +340,7 @@ function getFormValues() {
     plugincode = document.getElementById('plugincode').value;        
 }
 
-function installVST(name) {
+function installVST(name, id) {
 
     const src = `./plugins/${name}.vst3`;
     const saSrc = `./plugins/${name}.exe`;
@@ -361,7 +361,8 @@ function installVST(name) {
 
     instModal.showModal();   
 
-    btnInstYes.addEventListener('click', () => {                
+    btnInstYes.addEventListener('click', () => {  
+        updateDownloads(id);              
         instModal.close();
     });
 
@@ -371,9 +372,24 @@ function installVST(name) {
 
     if (btnInstSA) {
         btnInstSA.addEventListener('click', () => {                
+            updateDownloads(id);              
             instModal.close();
         });
     }
+}
+
+async function updateDownloads(id) {
+
+    const url=`/VSTDownloads/${id}`;
+
+    await fetch(url, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' }, 
+        body: JSON.stringify({id})       
+    });    
+
+    ActionMsg('Downloads updated!'); 
+
 }
 
 function showHelp() {
@@ -482,6 +498,8 @@ function showMngtIcons() {
 
 function sortData(dataArray, direction, field) {    
 
+    console.log(dataArray);
+
     if (field === 'name') {
         if (direction === 'ASC') {
             dataArray.sort((a, b) => a.name.localeCompare(b.name));
@@ -547,7 +565,7 @@ async function loadTable(data) {
             cells[4].innerText = data[x].folder;
             cells[5].innerText = data[x].description;
             cells[6].innerHTML = `<img class="fit-picture" src="images/${data[x].name}.png" onclick="loadROForm(${data[x].id})" loaded="lazy"/>`;    
-            cells[7].innerHTML = `<div class="icons"><i class="ph-bold ph-download" onclick="installVST('${data[x].name}')"></i></div>`;            
+            cells[7].innerHTML = `<div class="icons"><i class="ph-bold ph-download" onclick="installVST('${data[x].name}',${data[x].id})"></i></div>`;            
         } else {
             cells.forEach(cell => {
                 cell.classList.add('hide-cell');                
@@ -580,7 +598,7 @@ async function loadGrid(data) {
                 <br/>
                 <div><span>${vstplugins.id}: ${displayName}</span>                                    
                     
-                    <i id="installIcon" class="ph-bold ph-download icons" onclick="installVST('${vstplugins.name}')"></i>
+                    <i id="installIcon" class="ph-bold ph-download icons" onclick="installVST('${vstplugins.name}', ${vstplugins.id})"></i>
                 </div>
             </div>`; 
         gridLayout.appendChild(div);

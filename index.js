@@ -178,7 +178,8 @@ app.get('/login/:username/:pword', (req, res) => {
 // DELETE: Remove a product by ID
 app.delete('/api/vstplugins/:id/:name', (req, res) => {
     const sql = 'DELETE FROM vstplugins WHERE id = ?';    
-    const sql2 = 'DELETE FROM Search WHERE name = ?';        
+    const sql2 = 'DELETE FROM Search WHERE name = ?';   
+    const sql3 = 'DELETE FROM VSTDownloads WHERE VSTID = ?';        
     
     db.run(sql, req.params.id, function (err) {
         if (err) return res.status(500).json({ error: err.message });
@@ -186,6 +187,13 @@ app.delete('/api/vstplugins/:id/:name', (req, res) => {
     });    
 
     db.run(sql2, req.params.name, function (err) {
+        if (err) {
+          return res.status(500).json({ error: err.message }); 
+        }
+        res.status(200);
+    });
+
+    db.run(sql3, req.params.id, function (err) {
         if (err) {
           return res.status(500).json({ error: err.message }); 
         }

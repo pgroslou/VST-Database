@@ -1,2 +1,2 @@
 DELETE FROM VSTDownloads
-WHERE VSTID = 195;
+WHERE vstid = 181;

@@ -121,11 +121,16 @@ form.addEventListener('submit', async (e) => {
     e.preventDefault();
     getFormValues();                          
         
-    await fetch('/api/vstplugins?orderBy=name', {
+    const response = await fetch('/api/vstplugins?orderBy=name', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name, type, category, description, standalone, vstversion, folder, plugincode })
-    });       
+        body: JSON.stringify({ id, name, type, category, description, standalone, vstversion, folder, plugincode })
+    }); 
+    const result = await response.json();  
+
+    // console.log(result.id);
+
+    addDownload(result.id);
 
     form.reset();
     ActionMsg('VST Added!');     
@@ -378,6 +383,18 @@ function installVST(name, id) {
     }
 }
 
+async function addDownload(vstid) {
+
+    await fetch(`/AddVSTDownloads/${vstid}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id })
+    }); 
+
+    // console.log('Record added to Downloads');
+
+}
+
 async function updateDownloads(id) {
 
     const url=`/VSTDownloads/${id}`;
@@ -497,9 +514,7 @@ function showMngtIcons() {
 }
 
 function sortData(dataArray, direction, field) {    
-
-    console.log(dataArray);
-
+    
     if (field === 'name') {
         if (direction === 'ASC') {
             dataArray.sort((a, b) => a.name.localeCompare(b.name));

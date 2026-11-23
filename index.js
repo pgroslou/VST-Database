@@ -70,15 +70,15 @@ app.post('/api/vstplugins', (req, res) => {
     const { name, type, category, description, standalone, vstversion, folder, plugincode } = req.body;
     const sql = 'INSERT INTO vstplugins (name, type, category, description, standalone, vstversion, folder, plugincode) VALUES (?, ?, ?, ?, ?, ?, ?, ?)';
     const sql2 = 'INSERT INTO Search (name, type, category, folder) VALUES (?, ?, ?, ?)';
-
+    
     db.run(sql, [name, type, category, description, standalone, vstversion, folder, plugincode], function (err) {
-        if (err) return res.status(500).json({ error: err.message });
-        res.status(200).json({ id: this.lastID, name, type, category, description, standalone, vstversion, folder, plugincode });
+      if (err) return res.status(500).json({ error: err.message });      
+      res.status(200).json({ id: this.lastID, name, type, category, description, standalone, vstversion, folder, plugincode });
     });
-
+    
     db.run(sql2, [name, type, category, folder], function (err) {
-        if (err) return res.status(500).json({ error: err.message });
-        res.status(200);  //.json({ name, type, category, folder });
+      if (err) return res.status(500).json({ error: err.message });
+      res.status(200);  //.json({ name, type, category, folder });
     });
 });
 
@@ -120,8 +120,7 @@ app.patch('/VSTDownloads/:id', (req, res) => {
   db.run(sql, id, function (err) {
     if (err) {
       console.log(err.message);
-      return res.status(500).json({ error: err.message });
-    }
+      return res.status(500).json({ error: err.message });    }
     res.status(200);
   }); 
 });
@@ -132,6 +131,17 @@ app.get('/VSTDownloads/:id', (req, res) => {
     db.all(sql, req.params.id, (err, rows) => {
         if (err) return res.status(500).json({ error: err.message });
         res.json({ data: rows });           
+    });
+});
+
+// Add Downloads record...
+app.post('/AddVSTDownloads/:vstid', (req, res) => {
+    
+    const sql = `INSERT INTO VSTDownloads (VSTID, Downloads) VALUES (?, 0)`;        
+    
+    db.run(sql, [req.params.vstid], function (err) {
+      if (err) return res.status(500).json({ error: err.message });
+      res.status(200);  
     });
 });
 

@@ -12,15 +12,15 @@
       <div>
         <p>Goobles VST3 Plugin Database</p>
         <h3># of Downloads for each VST</h3>
-        <br />
-        <i id="helpIcon" class="ph-bold ph-info icons" onclick="showHelp()"></i>
-        <a href="./index.html">Home</a>
+        <a href="./index.html">< Home</a>
       </div>
       <div class="ImgItem">
         <img class="titleImg" src="images/plugiun.png" />
       </div>
     </div>
     <div>
+      <button id="refresh" class="formAction">Refresh</button>
+      <br />
       <canvas id="myChart"></canvas>
     </div>
 
@@ -102,6 +102,13 @@
       });
 
       chart.update("show");
+
+      const btnRefresh = document.getElementById("refresh");
+
+      btnRefresh.addEventListener("click", () => {
+        chart.update("show");
+        console.log("refreshing the chart");
+      });
     </script>
   </body>
 </html>

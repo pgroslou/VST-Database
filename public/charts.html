@@ -37,10 +37,7 @@
         result.data.forEach((element) => {
           vstLabels.push(element.name);
           vstData.push(element.Downloads);
-        });
-
-        // console.log(vstLabels);
-        // console.log(vstData);
+        });        
       }
 
       loadData();
@@ -106,8 +103,7 @@
       const btnRefresh = document.getElementById("refresh");
 
       btnRefresh.addEventListener("click", () => {
-        chart.update("show");
-        console.log("refreshing the chart");
+        chart.update("show");        
       });
     </script>
   </body>

@@ -559,37 +559,23 @@ async function loadTable(data) {
 
     const rows = document.querySelectorAll('tbody > tr');
 
-    // Clear cells first
-    // rows.forEach(row => {
-    //     const cells = Array.from(row.children);
-    //     cells.forEach(cell => {
-    //         cell.innerText = '';
-    //         // console.log('Clearing Cells');
-    //     });
-    // });
-
     // Populate cells
     rows.forEach(row => {
         const cells = Array.from(row.children);
 
         // console.log(x + ":" + (rows.length - (rows.length - data.length)));
 
-        if (x < (rows.length - (rows.length - data.length))) {
-            displayName = data[x].name.replace("_", " ").replace("-", " ");
-            cells[0].innerText = data[x].id;
-            // cells[0].classList.remove('hide-cell');
-            cells[1].innerHTML = `<span class="tblTitle" onclick="loadROForm(${data[x].id})">${displayName}</span>`;
-            cells[2].innerText = data[x].type;
-            cells[3].innerText = data[x].category;
-            cells[4].innerText = data[x].folder;
-            cells[5].innerText = data[x].description;
-            cells[6].innerHTML = `<img class="fit-picture" src="images/${data[x].name}.png" onclick="loadROForm(${data[x].id})" loaded="lazy"/>`;
-            cells[7].innerHTML = `<div class="icons"><i class="ph-bold ph-download" onclick="installVST('${data[x].name}',${data[x].id})"></i></div>`;
-        } else {
-            cells.forEach(cell => {
-                cell.classList.add('hide-cell');
-            });
-        }
+        displayName = data[x].name.replace("_", " ").replace("-", " ");
+        cells[0].innerText = data[x].id;
+        // cells[0].classList.remove('hide-cell');
+        cells[1].innerHTML = `<span class="tblTitle" onclick="loadROForm(${data[x].id})">${displayName}</span>`;
+        cells[2].innerText = data[x].type;
+        cells[3].innerText = data[x].category;
+        cells[4].innerText = data[x].folder;
+        cells[5].innerText = data[x].description;
+        cells[6].innerHTML = `<img class="fit-picture" src="images/${data[x].name}.png" onclick="loadROForm(${data[x].id})" loaded="lazy"/>`;
+        cells[7].innerHTML = `<div class="icons"><i class="ph-bold ph-download" onclick="installVST('${data[x].name}',${data[x].id})"></i></div>`;
+
         x++;
     });
 }
@@ -601,10 +587,9 @@ async function buildTable(data) {
     // console.log(tableBody.children.length);
 
     let clone;
-    let td;
 
     // Remove existing rows from the table body
-    if (tableBody.children.length > 1) {
+    if (tableBody.children.length > 0) {
         Array.from(tableBody.children).forEach(row => {
             tableBody.removeChild(row);
         });
@@ -612,10 +597,7 @@ async function buildTable(data) {
 
     // Create new rows based on the data
     for (let i = 0; i < data.length; i++) {
-
         clone = document.importNode(template.content, true);
-        td = clone.querySelectorAll("td");
-
         tableBody.appendChild(clone);
     }
 }
